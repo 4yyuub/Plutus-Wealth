@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plutus Wealth - Private, offline personal budget app</title>
-<meta name="description" content="Plutus Wealth is a personal budget app that keeps everything on your phone. No account, no internet, no tracking. Budgets, savings goals, recurring payments and reports in 9 languages.">
+<title data-i18n="meta.title">Plutus Wealth - Private, offline personal budget app</title>
+<meta name="description" data-i18n-content="meta.desc" content="Plutus Wealth is a personal budget app that keeps everything on your phone. No account, no internet, no tracking.">
 <link rel="icon" type="image/png" href="logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Plutus Wealth - Small Wins, Wise Wealth">
@@ -13,7 +13,14 @@
 <meta property="og:url" content="https://plutuswealth.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>
+  // Applique la langue enregistrée avant l'affichage (évite un éclair d'anglais).
+  document.documentElement.classList.add("js");
+  try { var l = localStorage.getItem("plutus-lang");
+        if (l && l !== "en") { document.documentElement.classList.add("i18n-pending");
+          if (l === "ar") document.documentElement.dir = "rtl"; } } catch (e) {}
+</script>
+<script src="i18n.js" defer></script>
 <script src="site.js" defer></script>
 </head>
 <body>
@@ -40,12 +47,15 @@
       </div>
     </a>
     <div class="links">
-      <a href="#tour">The app</a>
-      <a href="#features">Features</a>
-      <a href="#privacy">Privacy</a>
-      <a class="play-badge sm" href="https://play.google.com/store/apps/details?id=com.ayoub.plutus" aria-label="Get it on Google Play">
+      <a href="#tour" data-i18n="nav.app">The app</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-picker"></div>
+      <a class="play-badge sm" href="https://play.google.com/store/apps/details?id=com.ayoub.plutus" aria-label="Google Play">
         <svg><use href="#gplay"/></svg>
-        <span class="t"><small>Get it on</small><strong>Google Play</strong></span>
+        <span class="t"><small data-i18n="badge.get">Get it on</small><strong>Google Play</strong></span>
       </a>
     </div>
   </div>
@@ -54,25 +64,25 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero-in">
-      <p class="eyebrow">Personal budget app</p>
-      <h1>Every account.<br>Every category.<br>Finally clear.</h1>
-      <p class="lead">Plutus shows your net worth, budgets and spending in one calm place,
+      <p class="eyebrow" data-i18n="hero.eyebrow">Personal budget app</p>
+      <h1 data-i18n="hero.title">Every account.<br>Every category.<br>Finally clear.</h1>
+      <p class="lead" data-i18n="hero.lead">Plutus shows your net worth, budgets and spending in one calm place,
         with every number stored only on your phone. No account. No cloud. No tracking.</p>
       <div class="ctas">
         <div>
-          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ayoub.plutus" aria-label="Get it on Google Play">
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ayoub.plutus" aria-label="Google Play">
             <svg><use href="#gplay"/></svg>
-            <span class="t"><small>Get it on</small><strong>Google Play</strong></span>
+            <span class="t"><small data-i18n="badge.get">Get it on</small><strong>Google Play</strong></span>
           </a>
-          <span class="soon">Coming soon · Android 7.0+</span>
+          <span class="soon" data-i18n="hero.soon">Coming soon · Android 7.0+</span>
         </div>
-        <a class="btn-ghost" href="#tour">See the app</a>
+        <a class="btn-ghost" href="#tour" data-i18n="hero.see">See the app</a>
       </div>
       <div class="trust">
-        <span>100% offline</span>
-        <span>No sign-up</span>
-        <span>No ads</span>
-        <span>9 languages</span>
+        <span data-i18n="trust.1">100% offline</span>
+        <span data-i18n="trust.2">No sign-up</span>
+        <span data-i18n="trust.3">No ads</span>
+        <span data-i18n="trust.4">9 languages</span>
       </div>
     </div>
     <div class="phones" aria-hidden="true"><div class="phones-float">
@@ -86,67 +96,67 @@
 <section class="block" id="tour">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">The app</p>
-      <h2>Know exactly where it goes.</h2>
-      <p>Four screens. Everything you need to understand your money, nothing that gets in the way.</p>
+      <p class="eyebrow" data-i18n="tour.eyebrow">The app</p>
+      <h2 data-i18n="tour.title">Know exactly where it goes.</h2>
+      <p data-i18n="tour.sub">Four screens. Everything you need to understand your money, nothing that gets in the way.</p>
     </div>
 
     <div class="tour">
-      <div class="shot reveal from-left"><div class="phone"><img src="img/screen-home.webp" alt="Plutus home screen: net worth card, income, expenses and monthly budgets" width="720" height="1411" loading="lazy"></div></div>
+      <div class="shot reveal from-left"><div class="phone"><img src="img/screen-home.webp" alt="Plutus home screen" width="720" height="1411" loading="lazy"></div></div>
       <div class="reveal" style="--d:.15s">
-        <p class="kicker">Home</p>
-        <h3>Your month, at a glance.</h3>
-        <p>Net worth, income and expenses on a single card, and every budget with a progress bar
+        <p class="kicker" data-i18n="t1.k">Home</p>
+        <h3 data-i18n="t1.h">Your month, at a glance.</h3>
+        <p data-i18n="t1.p">Net worth, income and expenses on a single card, and every budget with a progress bar
           that warns you before you overspend.</p>
         <ul>
-          <li>Live net worth across every account</li>
-          <li>Budgets per category, month by month</li>
-          <li>Hide amounts with one tap</li>
+          <li data-i18n="t1.b1">Live net worth across every account</li>
+          <li data-i18n="t1.b2">Budgets per category, month by month</li>
+          <li data-i18n="t1.b3">Hide amounts with one tap</li>
         </ul>
       </div>
     </div>
 
     <div class="tour flip">
-      <div class="shot reveal from-right"><div class="phone"><img src="img/screen-history.webp" alt="Plutus history screen: transactions grouped by day with search" width="720" height="1417" loading="lazy"></div></div>
+      <div class="shot reveal from-right"><div class="phone"><img src="img/screen-history.webp" alt="Plutus history screen" width="720" height="1417" loading="lazy"></div></div>
       <div class="reveal" style="--d:.15s">
-        <p class="kicker">History</p>
-        <h3>Every transaction, easy to find.</h3>
-        <p>Your transactions grouped by day, with daily totals. Search by note, category or amount,
+        <p class="kicker" data-i18n="t2.k">History</p>
+        <h3 data-i18n="t2.h">Every transaction, easy to find.</h3>
+        <p data-i18n="t2.p">Your transactions grouped by day, with daily totals. Search by note, category or amount,
           and filter by account or period.</p>
         <ul>
-          <li>Add an expense in under five seconds</li>
-          <li>Search and filters across your whole history</li>
-          <li>Recurring payments with gentle reminders</li>
+          <li data-i18n="t2.b1">Add an expense in under five seconds</li>
+          <li data-i18n="t2.b2">Search and filters across your whole history</li>
+          <li data-i18n="t2.b3">Recurring payments with gentle reminders</li>
         </ul>
       </div>
     </div>
 
     <div class="tour">
-      <div class="shot reveal from-left"><div class="phone"><img src="img/screen-accounts.webp" alt="Plutus accounts screen: bank, savings, cash and brokerage balances" width="720" height="1416" loading="lazy"></div></div>
+      <div class="shot reveal from-left"><div class="phone"><img src="img/screen-accounts.webp" alt="Plutus accounts screen" width="720" height="1416" loading="lazy"></div></div>
       <div class="reveal" style="--d:.15s">
-        <p class="kicker">Accounts</p>
-        <h3>All your money, in one list.</h3>
-        <p>Bank, joint, savings, cash and investments, each with its live balance. Track the gain
+        <p class="kicker" data-i18n="t3.k">Accounts</p>
+        <h3 data-i18n="t3.h">All your money, in one list.</h3>
+        <p data-i18n="t3.p">Bank, joint, savings, cash and investments, each with its live balance. Track the gain
           on your brokerage account and tie savings goals to real accounts.</p>
         <ul>
-          <li>Unlimited accounts and transfers</li>
-          <li>Market value and gains for investments</li>
-          <li>Savings goals that are never counted twice</li>
+          <li data-i18n="t3.b1">Unlimited accounts and transfers</li>
+          <li data-i18n="t3.b2">Market value and gains for investments</li>
+          <li data-i18n="t3.b3">Savings goals that are never counted twice</li>
         </ul>
       </div>
     </div>
 
     <div class="tour flip">
-      <div class="shot reveal from-right"><div class="phone"><img src="img/screen-report.webp" alt="Plutus report screen: expenses donut chart, income, savings rate" width="720" height="1411" loading="lazy"></div></div>
+      <div class="shot reveal from-right"><div class="phone"><img src="img/screen-report.webp" alt="Plutus report screen" width="720" height="1411" loading="lazy"></div></div>
       <div class="reveal" style="--d:.15s">
-        <p class="kicker">Report</p>
-        <h3>See where the money went.</h3>
-        <p>A clear breakdown by category, your income versus expenses and your savings rate,
+        <p class="kicker" data-i18n="t4.k">Report</p>
+        <h3 data-i18n="t4.h">See where the money went.</h3>
+        <p data-i18n="t4.p">A clear breakdown by category, your income versus expenses and your savings rate,
           for any month, year or custom period.</p>
         <ul>
-          <li>Month, year or custom period</li>
-          <li>Filter by account</li>
-          <li>Export a clean PDF report</li>
+          <li data-i18n="t4.b1">Month, year or custom period</li>
+          <li data-i18n="t4.b2">Filter by account</li>
+          <li data-i18n="t4.b3">Export a clean PDF report</li>
         </ul>
       </div>
     </div>
@@ -156,23 +166,23 @@
 <section class="block alt" id="features">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Features</p>
-      <h2>Everything you need. Nothing you don't.</h2>
-      <p>Built for the small daily wins that add up.</p>
+      <p class="eyebrow" data-i18n="feat.eyebrow">Features</p>
+      <h2 data-i18n="feat.title">Everything you need. Nothing you don't.</h2>
+      <p data-i18n="feat.sub">Built for the small daily wins that add up.</p>
     </div>
     <div class="grid">
-      <div class="feature reveal" style="--d:0.0s"><span class="num">01</span><h3>Multiple accounts</h3>
-        <p>Cash, bank, savings, investments. Every balance and your total net worth at a glance.</p></div>
-      <div class="feature reveal" style="--d:0.1s"><span class="num">02</span><h3>Monthly budgets</h3>
-        <p>Set a limit per category and see exactly how much is left before the month ends.</p></div>
-      <div class="feature reveal" style="--d:0.2s"><span class="num">03</span><h3>Savings goals</h3>
-        <p>Goals live on your real accounts, so your money is never counted twice.</p></div>
-      <div class="feature reveal" style="--d:0.0s"><span class="num">04</span><h3>Recurring payments</h3>
-        <p>Rent, subscriptions, salary. Plan them once and get a reminder when they're due.</p></div>
-      <div class="feature reveal" style="--d:0.1s"><span class="num">05</span><h3>Clear reports</h3>
-        <p>Monthly, yearly or custom periods, with charts and a PDF report you can share.</p></div>
-      <div class="feature reveal" style="--d:0.2s"><span class="num">06</span><h3>Backup on your terms</h3>
-        <p>Export to CSV or a JSON backup, restore it on a new phone, keep it wherever you like.</p></div>
+      <div class="feature reveal" style="--d:0s"><span class="num">01</span><h3 data-i18n="f1.h">Multiple accounts</h3>
+        <p data-i18n="f1.p">Cash, bank, savings, investments. Every balance and your total net worth at a glance.</p></div>
+      <div class="feature reveal" style="--d:.1s"><span class="num">02</span><h3 data-i18n="f2.h">Monthly budgets</h3>
+        <p data-i18n="f2.p">Set a limit per category and see exactly how much is left before the month ends.</p></div>
+      <div class="feature reveal" style="--d:.2s"><span class="num">03</span><h3 data-i18n="f3.h">Savings goals</h3>
+        <p data-i18n="f3.p">Goals live on your real accounts, so your money is never counted twice.</p></div>
+      <div class="feature reveal" style="--d:0s"><span class="num">04</span><h3 data-i18n="f4.h">Recurring payments</h3>
+        <p data-i18n="f4.p">Rent, subscriptions, salary. Plan them once and get a reminder when they're due.</p></div>
+      <div class="feature reveal" style="--d:.1s"><span class="num">05</span><h3 data-i18n="f5.h">Clear reports</h3>
+        <p data-i18n="f5.p">Monthly, yearly or custom periods, with charts and a PDF report you can share.</p></div>
+      <div class="feature reveal" style="--d:.2s"><span class="num">06</span><h3 data-i18n="f6.h">Backup on your terms</h3>
+        <p data-i18n="f6.p">Export to CSV or a JSON backup, restore it on a new phone, keep it wherever you like.</p></div>
     </div>
   </div>
 </section>
@@ -181,18 +191,18 @@
   <div class="wrap">
     <div class="privacy-band reveal zoom">
       <div>
-        <p class="eyebrow">Privacy</p>
-        <h2>Private by design, not by promise.</h2>
-        <p>Plutus doesn't even ask Android for internet access. It has no technical way to send your
+        <p class="eyebrow" data-i18n="priv.eyebrow">Privacy</p>
+        <h2 data-i18n="priv.title">Private by design, not by promise.</h2>
+        <p data-i18n="priv.text">Plutus doesn't even ask Android for internet access. It has no technical way to send your
           data anywhere, and anyone can check that on the Play Store listing.</p>
-        <a class="btn-ghost" href="privacy/">Read the privacy policy &rarr;</a>
+        <a class="btn-ghost" href="privacy/" data-i18n="priv.cta">Read the privacy policy &rarr;</a>
       </div>
       <ul class="checklist">
-        <li>No account or sign-in</li>
-        <li>No servers, no cloud sync</li>
-        <li>No analytics, no ads, no trackers</li>
-        <li class="yes">Optional fingerprint / face lock</li>
-        <li class="yes">Hidden from the app switcher preview</li>
+        <li data-i18n="priv.c1">No account or sign-in</li>
+        <li data-i18n="priv.c2">No servers, no cloud sync</li>
+        <li data-i18n="priv.c3">No analytics, no ads, no trackers</li>
+        <li class="yes" data-i18n="priv.c4">Optional fingerprint / face lock</li>
+        <li class="yes" data-i18n="priv.c5">Hidden from the app switcher preview</li>
       </ul>
     </div>
   </div>
@@ -201,13 +211,13 @@
 <section class="block alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Languages</p>
-      <h2>Speaks your language.</h2>
-      <p>Fully translated, with right-to-left support for Arabic and local number and date formats.</p>
+      <p class="eyebrow" data-i18n="lang.eyebrow">Languages</p>
+      <h2 data-i18n="lang.title">Speaks your language.</h2>
+      <p data-i18n="lang.sub">Fully translated, with right-to-left support for Arabic and local number and date formats.</p>
     </div>
+    <!-- Noms natifs : jamais traduits. Cliquer change la langue du site. -->
     <div class="langs reveal" style="--d:.1s">
-      <span>English</span><span>Français</span><span>Español</span><span>العربية</span><span>Português</span>
-      <span>Русский</span><span>中文</span><span>हिन्दी</span><span>বাংলা</span>
+      <button type="button" data-set-lang="en">English</button><button type="button" data-set-lang="fr">Français</button><button type="button" data-set-lang="es">Español</button><button type="button" data-set-lang="ar">العربية</button><button type="button" data-set-lang="pt">Português</button><button type="button" data-set-lang="ru">Русский</button><button type="button" data-set-lang="zh">中文</button><button type="button" data-set-lang="hi">हिन्दी</button><button type="button" data-set-lang="bn">বাংলা</button>
     </div>
   </div>
 </section>
@@ -215,17 +225,17 @@
 <section class="block">
   <div class="wrap">
     <div class="final reveal">
-      <h2>Small wins. Wise wealth.</h2>
-      <p>Plutus is coming soon to Google Play.</p>
+      <h2 data-i18n="final.title">Small wins. Wise wealth.</h2>
+      <p data-i18n="final.sub">Plutus is coming soon to Google Play.</p>
       <div class="ctas">
         <div>
-          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ayoub.plutus" aria-label="Get it on Google Play">
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ayoub.plutus" aria-label="Google Play">
             <svg><use href="#gplay"/></svg>
-            <span class="t"><small>Get it on</small><strong>Google Play</strong></span>
+            <span class="t"><small data-i18n="badge.get">Get it on</small><strong>Google Play</strong></span>
           </a>
-          <span class="soon">Coming soon</span>
+          <span class="soon" data-i18n="final.soon">Coming soon</span>
         </div>
-        <a class="btn-ghost" href="mailto:PlutusWealth.Contact@gmail.com?subject=Plutus%20beta%20tester">Become a beta tester</a>
+        <a class="btn-ghost" href="mailto:PlutusWealth.Contact@gmail.com?subject=Plutus%20beta%20tester" data-i18n="final.beta">Become a beta tester</a>
       </div>
     </div>
   </div>
@@ -235,8 +245,7 @@
   <div class="wrap">
     <span>© 2026 Plutus Wealth</span>
     <div class="links">
-      <a href="privacy/">Privacy Policy</a>
-      <a href="privacy/#fr">Politique de confidentialité</a>
+      <a href="privacy/" data-i18n="foot.privacy">Privacy Policy</a>
       <a href="mailto:PlutusWealth.Contact@gmail.com">PlutusWealth.Contact@gmail.com</a>
     </div>
   </div>

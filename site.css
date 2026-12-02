@@ -22,7 +22,8 @@
   .brand-name { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:1.05rem;
                 letter-spacing:.26em; color:var(--gold); margin:0; line-height:1.1; }
   .brand-tag { margin:2px 0 0; color:var(--gold-light); font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; }
-  nav.top .links { margin-left:auto; display:flex; align-items:center; gap:26px; }
+  nav.top .links { margin-inline-start:auto; display:flex; align-items:center; gap:26px; }
+  .nav-actions { display:flex; align-items:center; gap:12px; }
   nav.top .links a { color:var(--muted); text-decoration:none; font-size:.92rem; }
   nav.top .links a:hover { color:var(--gold); }
 
@@ -55,7 +56,7 @@
   .hero p.lead { color:var(--muted); font-size:1.13rem; max-width:500px; margin:0 0 34px; }
   .hero .ctas { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; }
   .trust { display:flex; gap:22px; flex-wrap:wrap; margin-top:34px; color:var(--muted); font-size:.88rem; }
-  .trust span::before { content:"✓"; color:var(--jade); margin-right:7px; font-weight:700; }
+  .trust span::before { content:"✓"; color:var(--jade); margin-inline-end:7px; font-weight:700; }
 
   /* Éventail de téléphones */
   .phones { position:relative; height:620px; }
@@ -86,8 +87,8 @@
   .tour .kicker { color:var(--gold); font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; margin:0 0 12px; }
   .tour p { color:var(--muted); margin:0 0 22px; font-size:1.05rem; max-width:440px; }
   .tour ul { list-style:none; margin:0; padding:0; }
-  .tour li { padding:7px 0 7px 26px; position:relative; }
-  .tour li::before { content:""; position:absolute; left:4px; top:16px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .tour li { padding-block:7px; padding-inline:26px 0; position:relative; }
+  .tour li::before { content:""; position:absolute; inset-inline-start:4px; top:16px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
 
   /* Grille de fonctionnalités */
   .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
@@ -108,7 +109,9 @@
 
   /* Langues */
   .langs { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
-  .langs span { background:var(--card); border-radius:3px; padding:9px 18px; font-size:.95rem; }
+  .langs button { font:inherit; font-size:.95rem; color:var(--text); background:var(--card); border:1px solid transparent;
+                  border-radius:3px; padding:9px 18px; cursor:pointer; }
+  .langs button[aria-pressed="true"] { border-color:var(--gold); color:var(--gold); }
 
   /* Appel final */
   .final { text-align:center; }
@@ -119,12 +122,13 @@
   /* Pied de page */
   footer { padding:40px 0 52px; color:var(--muted); font-size:.88rem; background:var(--bg2); }
   footer .wrap { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
-  footer .links { margin-left:auto; display:flex; gap:22px; flex-wrap:wrap; }
+  footer .links { margin-inline-start:auto; display:flex; gap:22px; flex-wrap:wrap; }
   footer a { color:var(--muted); text-decoration:none; }
   footer a:hover { color:var(--gold); }
 
   @media (max-width: 900px) {
-    nav.top .links a:not(.play-badge) { display:none; }
+    nav.top .links { display:none; }
+    .nav-actions { margin-inline-start:auto; }
     .hero { padding-top:40px; }
     .hero .wrap { grid-template-columns:1fr; }
     .phones { height:520px; }
@@ -135,7 +139,7 @@
     .grid { grid-template-columns:1fr; }
     .privacy-band { grid-template-columns:1fr; padding:32px 24px; gap:24px; }
     section.block { padding:72px 0; }
-    footer .links { margin-left:0; }
+    footer .links { margin-inline-start:0; }
   }
   @media (max-width: 520px) {
     nav.top .brand-tag { display:none; }
@@ -204,8 +208,8 @@ html.js .phones .phone.right  { animation:phoneFan 1.2s var(--ease) .75s both; }
   background:linear-gradient(100deg, transparent, rgba(255,255,255,.18), transparent);
   transform:skewX(-20deg); transition:left .7s var(--ease); }
 .play-badge:hover::after { left:120%; }
-.langs span { transition:background .25s, color .25s, transform .25s; }
-.langs span:hover { background:#0F3140; color:var(--gold); transform:translateY(-2px); }
+.langs button { transition:background .25s, color .25s, transform .25s, border-color .25s; }
+.langs button:hover { background:#0F3140; color:var(--gold); transform:translateY(-2px); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation:none !important; transition:none !important; }
@@ -222,11 +226,6 @@ html.js .phones .phone.right  { animation:phoneFan 1.2s var(--ease) .75s both; }
 .legal-hero p.lead { color:var(--muted); font-size:1.1rem; max-width:600px; margin:0 auto 28px; }
 .legal-hero .eyebrow { margin-bottom:16px; }
 
-.lang-toggle { display:inline-flex; background:var(--card); border-radius:4px; padding:4px; gap:4px; }
-.lang-toggle button { font:inherit; font-size:.9rem; font-weight:600; color:var(--muted); background:transparent;
-  border:0; border-radius:3px; padding:8px 20px; cursor:pointer; transition:background .25s, color .25s; }
-.lang-toggle button[aria-pressed="true"] { background:var(--gold); color:#061A22; }
-.lang-toggle button:not([aria-pressed="true"]):hover { color:var(--text); }
 
 .highlights { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:64px; }
 .highlight { background:var(--card); border-radius:4px; padding:26px; }
@@ -252,13 +251,11 @@ html.js .phones .phone.right  { animation:phoneFan 1.2s var(--ease) .75s both; }
 .policy-body section { padding-top:34px; scroll-margin-top:96px; }
 .policy-body h2 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:1.35rem; color:var(--text); margin:0 0 10px; display:flex; gap:12px; align-items:baseline; }
 .policy-body h2 span { color:var(--gold); font-size:1rem; }
+.policy-body h2 b { font-weight:inherit; }
 .policy-body p { color:#D3D8D4; margin:0 0 10px; }
 .policy-body code { background:var(--bg); border-radius:2px; padding:1px 6px; font-size:.88em; color:var(--gold-light); }
 .policy-body a { color:var(--gold); }
 
-/* Avant que le script choisisse la langue, seule la version anglaise s'affiche (pas de clignotement). */
-html.js:not(.lang-ready) [data-lang-block="fr"] { display:none; }
-[data-lang-block][hidden] { display:none; }
 
 @media (max-width: 900px) {
   .highlights { grid-template-columns:1fr; margin-bottom:40px; }
@@ -267,3 +264,50 @@ html.js:not(.lang-ready) [data-lang-block="fr"] { display:none; }
   .policy-body { padding:4px 22px 30px; }
   .legal-hero { padding:48px 0 40px; }
 }
+
+
+/* =====================================================================
+   SÉLECTEUR DE LANGUE
+   ===================================================================== */
+.lang-picker { position:relative; }
+.lp-btn { display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 12px;
+  font:inherit; font-size:.85rem; font-weight:600; letter-spacing:.04em; color:var(--text);
+  background:transparent; border:1px solid var(--line); border-radius:4px; cursor:pointer;
+  transition:border-color .2s, color .2s; }
+.lp-btn:hover, .lang-picker.open .lp-btn { border-color:var(--gold); color:var(--gold); }
+.lp-btn .chev { transition:transform .25s var(--ease); opacity:.7; }
+.lang-picker.open .lp-btn .chev { transform:rotate(180deg); }
+.lp-menu { position:absolute; top:calc(100% + 8px); inset-inline-end:0; z-index:20; min-width:190px;
+  list-style:none; margin:0; padding:6px; background:#0B2530; border:1px solid var(--line); border-radius:4px;
+  box-shadow:0 18px 40px rgba(0,0,0,.5);
+  opacity:0; visibility:hidden; transform:translateY(-6px); transition:opacity .2s, transform .2s var(--ease), visibility .2s; }
+.lang-picker.open .lp-menu { opacity:1; visibility:visible; transform:none; }
+.lp-menu button { width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  font:inherit; font-size:.93rem; color:var(--muted); background:transparent; border:0; border-radius:3px;
+  padding:9px 12px; cursor:pointer; text-align:start; }
+.lp-menu button:hover, .lp-menu button:focus-visible { background:var(--card); color:var(--text); outline:none; }
+.lp-menu button[aria-checked="true"] { color:var(--gold); }
+.lp-menu .tick { opacity:0; }
+.lp-menu button[aria-checked="true"] .tick { opacity:1; }
+
+/* Pendant l'application de la langue enregistrée : page masquée un court instant
+   (sécurité : elle réapparaît d'elle-même après 1,2 s si le script échoue). */
+@keyframes i18nShow { to { visibility:visible; } }
+html.i18n-pending body { visibility:hidden; animation:i18nShow 0s 1.2s forwards; }
+
+/* =====================================================================
+   ÉCRITURES NON LATINES
+   L'espacement des lettres casse les liaisons de l'arabe et du devanagari
+   / bengali : on le retire pour ces langues.
+   ===================================================================== */
+html:lang(ar) .eyebrow, html:lang(ar) .kicker, html:lang(ar) .toc p, html:lang(ar) .soon,
+html:lang(hi) .eyebrow, html:lang(hi) .kicker, html:lang(hi) .toc p,
+html:lang(bn) .eyebrow, html:lang(bn) .kicker, html:lang(bn) .toc p,
+html:lang(zh) .eyebrow, html:lang(zh) .kicker, html:lang(zh) .toc p { letter-spacing:0; }
+html:lang(ar) body { font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", sans-serif; }
+html:lang(ar) .hero h1, html:lang(ar) h2, html:lang(ar) h3 { line-height:1.35; }
+html:lang(hi) .hero h1, html:lang(bn) .hero h1 { line-height:1.3; }
+html:lang(hi) p, html:lang(bn) p, html:lang(hi) li, html:lang(bn) li { line-height:1.8; }
+
+/* Arabe : sens de lecture de droite à gauche */
+[dir="rtl"] .toc a:hover { transform:translateX(-3px); }

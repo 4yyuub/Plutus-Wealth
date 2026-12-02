@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy - Plutus Wealth</title>
+<title data-i18n="pmeta.title">Privacy Policy - Plutus Wealth</title>
 <meta name="description" content="Privacy policy of the Plutus Wealth personal budget app. No personal data is collected: everything stays on your phone.">
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="stylesheet" href="../site.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>
+  // Applique la langue enregistrée avant l'affichage (évite un éclair d'anglais).
+  document.documentElement.classList.add("js");
+  try { var l = localStorage.getItem("plutus-lang");
+        if (l && l !== "en") { document.documentElement.classList.add("i18n-pending");
+          if (l === "ar") document.documentElement.dir = "rtl"; } } catch (e) {}
+</script>
+<script src="../i18n.js" defer></script>
 <script src="../site.js" defer></script>
 </head>
 <body>
@@ -34,229 +41,104 @@
       </div>
     </a>
     <div class="links">
-      <a href="../#tour">The app</a>
-      <a href="../#features">Features</a>
-      <a href="../#privacy">Privacy</a>
-      <a class="play-badge sm" href="https://play.google.com/store/apps/details?id=com.ayoub.plutus" aria-label="Get it on Google Play">
+      <a href="../#tour" data-i18n="nav.app">The app</a>
+      <a href="../#features" data-i18n="nav.features">Features</a>
+      <a href="../#privacy" data-i18n="nav.privacy">Privacy</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-picker"></div>
+      <a class="play-badge sm" href="https://play.google.com/store/apps/details?id=com.ayoub.plutus" aria-label="Google Play">
         <svg><use href="#gplay"/></svg>
-        <span class="t"><small>Get it on</small><strong>Google Play</strong></span>
+        <span class="t"><small data-i18n="badge.get">Get it on</small><strong>Google Play</strong></span>
       </a>
     </div>
   </div>
 </nav>
 
-<div data-lang-block="en" lang="en">
-  <header class="legal-hero">
-    <div class="wrap hero-in">
-      <p class="eyebrow">Legal</p>
-      <h1>Privacy Policy</h1>
-      <p class="lead">The short version: Plutus collects no personal data. Everything you enter stays on your phone.</p>
-      <div><div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-lang-btn="en" aria-pressed="true">English</button>
-        <button type="button" data-lang-btn="fr" aria-pressed="false">Français</button>
-      </div></div>
-    </div>
-  </header>
-
-  <div class="wrap">
-    <div class="highlights">
-      <div class="highlight reveal" style="--d:0.0s"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>No data collected</h3><p>No account, no analytics, no ads. Nothing is ever sold or shared.</p></div>
-      <div class="highlight reveal" style="--d:0.1s"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Stays on your phone</h3><p>Your data lives in the app's private storage, and nowhere else.</p></div>
-      <div class="highlight reveal" style="--d:0.2s"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M19 12.9a10 10 0 0 0-2.4-1.7"/><path d="M2 8.8a15 15 0 0 1 4.2-2.7"/><path d="M22 8.8A15 15 0 0 0 10.7 5"/><circle cx="12" cy="20" r=".6" fill="currentColor"/></svg></div><h3>No internet access</h3><p>The app doesn't even request the INTERNET permission on Android.</p></div>
-    </div>
-
-    <div class="legal">
-      <aside class="toc reveal">
-        <p>On this page</p>
-        <ol>
-          <li><a href="#en-1">Where your data lives</a></li>
-          <li><a href="#en-2">What this app doesn't have</a></li>
-          <li><a href="#en-3">Biometric unlock</a></li>
-          <li><a href="#en-4">Notifications</a></li>
-          <li><a href="#en-5">Export and sharing</a></li>
-          <li><a href="#en-6">Restoring a backup</a></li>
-          <li><a href="#en-7">If you delete the app</a></li>
-          <li><a href="#en-8">Children</a></li>
-          <li><a href="#en-9">Changes to this policy</a></li>
-          <li><a href="#en-10">Contact</a></li>
-        </ol>
-      </aside>
-      <article class="policy-body reveal" style="--d:.1s">
-        <p class="updated">Last updated: December 1, 2026</p>
-        <p class="intro">This policy describes how the <strong>Plutus Wealth</strong> mobile app (package
-  <code>com.ayoub.plutus</code>), developed independently by Ayoub Chakhte, handles your
-  information. In short: <strong>the app collects no personal data. Everything stays on your phone.</strong></p>
-        <section id="en-1">
-          <h2><span>01</span>Where your data lives</h2>
-          <p>Every account, transaction, budget, and goal you enter is stored in a single SQLite database
-  file inside this app's private storage on your phone. Nothing is copied to a server, because this
-  app doesn't have one. Uninstalling the app removes that file, unless you've exported a backup first.</p>
-        </section>
-        <section id="en-2">
-          <h2><span>02</span>What this app doesn't have</h2>
-          <p>There is no user account, no sign-in, and no analytics or tracking library built into this app.
-  On Android, the app doesn't even request the INTERNET permission, so it has no technical way to send
-  data anywhere. No ads, no advertising ID, no third-party SDKs reading your data. Your data is never
-  sold or shared with anyone.</p>
-        </section>
-        <section id="en-3">
-          <h2><span>03</span>Biometric unlock</h2>
-          <p>If you turn on the fingerprint or face-unlock lock, your phone's operating system handles the
-  biometric check entirely inside its own secure hardware. This app never receives, sees, or stores a
-  fingerprint or face scan. It only gets a yes/no answer from the system.</p>
-        </section>
-        <section id="en-4">
-          <h2><span>04</span>Notifications</h2>
-          <p>If you allow notifications, the app schedules reminders for your planned and recurring
-  transactions. These reminders are created and displayed locally by your phone. No notification
-  content is sent to or through any server.</p>
-        </section>
-        <section id="en-5">
-          <h2><span>05</span>Export and sharing</h2>
-          <p>Exporting a CSV, a JSON backup, or a PDF report writes a file on your phone and opens your
-  phone's own share sheet. You choose where it goes: email, a cloud drive, a messaging app, or nowhere
-  at all. This app has no visibility into, and no involvement in, whatever happens after you tap Share.</p>
-        </section>
-        <section id="en-6">
-          <h2><span>06</span>Restoring a backup</h2>
-          <p>Restoring reads a JSON file you pick from your own phone's storage and replaces the app's local
-  data with it. That file never leaves your device during this process.</p>
-        </section>
-        <section id="en-7">
-          <h2><span>07</span>If you delete the app</h2>
-          <p>Deleting the app deletes its data with it. That's the nature of local-only storage. Export a
-  backup first if you want to keep a copy or move to a new phone.</p>
-        </section>
-        <section id="en-8">
-          <h2><span>08</span>Children</h2>
-          <p>This app is intended for adults managing their personal budget. It is not directed at children
-  and collects no data from anyone.</p>
-        </section>
-        <section id="en-9">
-          <h2><span>09</span>Changes to this policy</h2>
-          <p>If this policy changes, the updated version will be published on this page with a new date,
-  and shipped inside a new version of the app.</p>
-        </section>
-        <section id="en-10">
-          <h2><span>10</span>Contact</h2>
-          <p>Questions about this policy: <a href="mailto:PlutusWealth.Contact@gmail.com">PlutusWealth.Contact@gmail.com</a></p>
-        </section>
-      </article>
-    </div>
+<header class="legal-hero">
+  <div class="wrap hero-in">
+    <p class="eyebrow" data-i18n="pp.eyebrow">Legal</p>
+    <h1 data-i18n="pp.title">Privacy Policy</h1>
+    <p class="lead" data-i18n="pp.lead">The short version: Plutus collects no personal data. Everything you enter stays on your phone.</p>
   </div>
-</div>
+</header>
 
-<div data-lang-block="fr" lang="fr">
-  <header class="legal-hero">
-    <div class="wrap hero-in">
-      <p class="eyebrow">Mentions légales</p>
-      <h1>Politique de confidentialité</h1>
-      <p class="lead">En bref : Plutus ne collecte aucune donnée personnelle. Tout ce que tu saisis reste sur ton téléphone.</p>
-      <div><div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-lang-btn="en" aria-pressed="true">English</button>
-        <button type="button" data-lang-btn="fr" aria-pressed="false">Français</button>
-      </div></div>
-    </div>
-  </header>
-
-  <div class="wrap">
-    <div class="highlights">
-      <div class="highlight reveal" style="--d:0.0s"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Aucune donnée collectée</h3><p>Ni compte, ni analyse, ni publicité. Rien n'est jamais vendu ni partagé.</p></div>
-      <div class="highlight reveal" style="--d:0.1s"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Tout reste sur ton téléphone</h3><p>Tes données vivent dans le stockage privé de l'appli, et nulle part ailleurs.</p></div>
-      <div class="highlight reveal" style="--d:0.2s"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M19 12.9a10 10 0 0 0-2.4-1.7"/><path d="M2 8.8a15 15 0 0 1 4.2-2.7"/><path d="M22 8.8A15 15 0 0 0 10.7 5"/><circle cx="12" cy="20" r=".6" fill="currentColor"/></svg></div><h3>Aucun accès internet</h3><p>Sur Android, l'appli ne demande même pas la permission INTERNET.</p></div>
-    </div>
-
-    <div class="legal">
-      <aside class="toc reveal">
-        <p>Sur cette page</p>
-        <ol>
-          <li><a href="#fr-1">Où vivent tes données</a></li>
-          <li><a href="#fr-2">Ce que cette appli n'a pas</a></li>
-          <li><a href="#fr-3">Déverrouillage biométrique</a></li>
-          <li><a href="#fr-4">Notifications</a></li>
-          <li><a href="#fr-5">Export et partage</a></li>
-          <li><a href="#fr-6">Restaurer une sauvegarde</a></li>
-          <li><a href="#fr-7">Si tu supprimes l'appli</a></li>
-          <li><a href="#fr-8">Enfants</a></li>
-          <li><a href="#fr-9">Modifications de cette politique</a></li>
-          <li><a href="#fr-10">Contact</a></li>
-        </ol>
-      </aside>
-      <article class="policy-body reveal" style="--d:.1s">
-        <p class="updated">Dernière mise à jour : 1er décembre 2026</p>
-        <p class="intro">Cette politique décrit comment l'application mobile <strong>Plutus Wealth</strong> (paquet
-  <code>com.ayoub.plutus</code>), développée de façon indépendante par Ayoub Chakhte, traite tes
-  informations. En résumé : <strong>l'appli ne collecte aucune donnée personnelle. Tout reste sur ton téléphone.</strong></p>
-        <section id="fr-1">
-          <h2><span>01</span>Où vivent tes données</h2>
-          <p>Chaque compte, opération, budget et objectif que tu saisis est stocké dans un seul fichier de base
-  de données SQLite, dans l'espace de stockage privé de cette appli sur ton téléphone. Rien n'est copié
-  sur un serveur, car cette appli n'en a pas. Désinstaller l'appli supprime ce fichier, sauf si tu as
-  exporté une sauvegarde avant.</p>
-        </section>
-        <section id="fr-2">
-          <h2><span>02</span>Ce que cette appli n'a pas</h2>
-          <p>Il n'y a ni compte utilisateur, ni connexion, ni bibliothèque d'analyse ou de suivi. Sur Android,
-  l'appli ne demande même pas la permission INTERNET : elle n'a donc techniquement aucun moyen d'envoyer
-  des données. Pas de publicité, pas d'identifiant publicitaire, pas de SDK tiers qui lit tes données.
-  Tes données ne sont jamais vendues ni partagées.</p>
-        </section>
-        <section id="fr-3">
-          <h2><span>03</span>Déverrouillage biométrique</h2>
-          <p>Si tu actives le verrouillage par empreinte ou reconnaissance faciale, c'est le système de ton
-  téléphone qui gère entièrement la vérification, dans son propre matériel sécurisé. Cette appli ne
-  reçoit, ne voit ni ne stocke jamais une empreinte ou un visage. Elle reçoit seulement une réponse
-  oui/non du système.</p>
-        </section>
-        <section id="fr-4">
-          <h2><span>04</span>Notifications</h2>
-          <p>Si tu autorises les notifications, l'appli programme des rappels pour tes opérations planifiées et
-  récurrentes. Ces rappels sont créés et affichés localement par ton téléphone. Aucun contenu de
-  notification ne passe par un serveur.</p>
-        </section>
-        <section id="fr-5">
-          <h2><span>05</span>Export et partage</h2>
-          <p>Exporter un CSV, une sauvegarde JSON ou un rapport PDF écrit un fichier sur ton téléphone et ouvre
-  le menu de partage de ton téléphone. Tu choisis où il part : e-mail, cloud, messagerie, ou nulle part.
-  Cette appli n'a aucune visibilité sur ce qui se passe après que tu appuies sur Partager.</p>
-        </section>
-        <section id="fr-6">
-          <h2><span>06</span>Restaurer une sauvegarde</h2>
-          <p>Restaurer lit un fichier JSON que tu choisis sur le stockage de ton téléphone, et remplace les
-  données locales de l'appli par son contenu. Ce fichier ne quitte jamais ton appareil pendant cette
-  opération.</p>
-        </section>
-        <section id="fr-7">
-          <h2><span>07</span>Si tu supprimes l'appli</h2>
-          <p>Supprimer l'appli supprime ses données avec elle : c'est la nature du stockage uniquement local.
-  Exporte une sauvegarde avant si tu veux garder une copie ou changer de téléphone.</p>
-        </section>
-        <section id="fr-8">
-          <h2><span>08</span>Enfants</h2>
-          <p>Cette appli s'adresse aux adultes qui gèrent leur budget personnel. Elle ne cible pas les enfants
-  et ne collecte de données sur personne.</p>
-        </section>
-        <section id="fr-9">
-          <h2><span>09</span>Modifications de cette politique</h2>
-          <p>Si cette politique change, la nouvelle version sera publiée sur cette page avec une nouvelle date,
-  et livrée avec une nouvelle version de l'appli.</p>
-        </section>
-        <section id="fr-10">
-          <h2><span>10</span>Contact</h2>
-          <p>Questions sur cette politique : <a href="mailto:PlutusWealth.Contact@gmail.com">PlutusWealth.Contact@gmail.com</a></p>
-        </section>
-      </article>
-    </div>
+<main class="wrap">
+  <div class="highlights">
+      <div class="highlight reveal" style="--d:0.0s"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3 data-i18n="hl1.h">No data collected</h3><p data-i18n="hl1.p">No account, no analytics, no ads. Nothing is ever sold or shared.</p></div>
+      <div class="highlight reveal" style="--d:0.1s"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3 data-i18n="hl2.h">Stays on your phone</h3><p data-i18n="hl2.p">Your data lives in the app's private storage, and nowhere else.</p></div>
+      <div class="highlight reveal" style="--d:0.2s"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M19 12.9a10 10 0 0 0-2.4-1.7"/><path d="M2 8.8a15 15 0 0 1 4.2-2.7"/><path d="M22 8.8A15 15 0 0 0 10.7 5"/><circle cx="12" cy="20" r=".6" fill="currentColor"/></svg></div><h3 data-i18n="hl3.h">No internet access</h3><p data-i18n="hl3.p">The app doesn't even request the INTERNET permission on Android.</p></div>
   </div>
-</div>
+
+  <div class="legal">
+    <aside class="toc reveal">
+      <p data-i18n="pp.toc">On this page</p>
+      <ol>
+          <li><a href="#s1" data-i18n="s1.h">Where your data lives</a></li>
+          <li><a href="#s2" data-i18n="s2.h">What this app doesn't have</a></li>
+          <li><a href="#s3" data-i18n="s3.h">Biometric unlock</a></li>
+          <li><a href="#s4" data-i18n="s4.h">Notifications</a></li>
+          <li><a href="#s5" data-i18n="s5.h">Export and sharing</a></li>
+          <li><a href="#s6" data-i18n="s6.h">Restoring a backup</a></li>
+          <li><a href="#s7" data-i18n="s7.h">If you delete the app</a></li>
+          <li><a href="#s8" data-i18n="s8.h">Children</a></li>
+          <li><a href="#s9" data-i18n="s9.h">Changes to this policy</a></li>
+          <li><a href="#s10" data-i18n="s10.h">Contact</a></li>
+      </ol>
+    </aside>
+    <article class="policy-body reveal" style="--d:.1s">
+      <p class="updated" data-i18n="pp.updated">Last updated: December 1, 2026</p>
+      <p class="intro" data-i18n="pp.intro">This policy describes how the <strong>Plutus Wealth</strong> mobile app handles your information. In short: <strong>the app collects no personal data. Everything stays on your phone.</strong></p>
+        <section id="s1">
+          <h2><span>01</span><b data-i18n="s1.h">Where your data lives</b></h2>
+          <p data-i18n="s1.p">Every account, transaction, budget, and goal you enter is stored in a single SQLite database file inside this app's private storage on your phone. Nothing is copied to a server, because this app doesn't have one. Uninstalling the app removes that file, unless you've exported a backup first.</p>
+        </section>
+        <section id="s2">
+          <h2><span>02</span><b data-i18n="s2.h">What this app doesn't have</b></h2>
+          <p data-i18n="s2.p">There is no user account, no sign-in, and no analytics or tracking library built into this app. On Android, the app doesn't even request the INTERNET permission, so it has no technical way to send data anywhere. No ads, no advertising ID, no third-party SDKs reading your data. Your data is never sold or shared with anyone.</p>
+        </section>
+        <section id="s3">
+          <h2><span>03</span><b data-i18n="s3.h">Biometric unlock</b></h2>
+          <p data-i18n="s3.p">If you turn on the fingerprint or face-unlock lock, your phone's operating system handles the biometric check entirely inside its own secure hardware. This app never receives, sees, or stores a fingerprint or face scan. It only gets a yes/no answer from the system.</p>
+        </section>
+        <section id="s4">
+          <h2><span>04</span><b data-i18n="s4.h">Notifications</b></h2>
+          <p data-i18n="s4.p">If you allow notifications, the app schedules reminders for your planned and recurring transactions. These reminders are created and displayed locally by your phone. No notification content is sent to or through any server.</p>
+        </section>
+        <section id="s5">
+          <h2><span>05</span><b data-i18n="s5.h">Export and sharing</b></h2>
+          <p data-i18n="s5.p">Exporting a CSV, a JSON backup, or a PDF report writes a file on your phone and opens your phone's own share sheet. You choose where it goes: email, a cloud drive, a messaging app, or nowhere at all. This app has no visibility into, and no involvement in, whatever happens after you tap Share.</p>
+        </section>
+        <section id="s6">
+          <h2><span>06</span><b data-i18n="s6.h">Restoring a backup</b></h2>
+          <p data-i18n="s6.p">Restoring reads a JSON file you pick from your own phone's storage and replaces the app's local data with it. That file never leaves your device during this process.</p>
+        </section>
+        <section id="s7">
+          <h2><span>07</span><b data-i18n="s7.h">If you delete the app</b></h2>
+          <p data-i18n="s7.p">Deleting the app deletes its data with it. That's the nature of local-only storage. Export a backup first if you want to keep a copy or move to a new phone.</p>
+        </section>
+        <section id="s8">
+          <h2><span>08</span><b data-i18n="s8.h">Children</b></h2>
+          <p data-i18n="s8.p">This app is intended for adults managing their personal budget. It is not directed at children and collects no data from anyone.</p>
+        </section>
+        <section id="s9">
+          <h2><span>09</span><b data-i18n="s9.h">Changes to this policy</b></h2>
+          <p data-i18n="s9.p">If this policy changes, the updated version will be published on this page with a new date, and shipped inside a new version of the app.</p>
+        </section>
+        <section id="s10">
+          <h2><span>10</span><b data-i18n="s10.h">Contact</b></h2>
+          <p data-i18n="s10.p">Questions about this policy: {email}</p>
+        </section>
+    </article>
+  </div>
+</main>
 
 <footer>
   <div class="wrap">
     <span>© 2026 Plutus Wealth</span>
     <div class="links">
-      <a href="../">Home</a>
-      <a href="./">Privacy Policy</a>
-      <a href="./#fr">Politique de confidentialité</a>
+      <a href="../" data-i18n="foot.home">Home</a>
+      <a href="./" data-i18n="foot.privacy">Privacy Policy</a>
       <a href="mailto:PlutusWealth.Contact@gmail.com">PlutusWealth.Contact@gmail.com</a>
     </div>
   </div>
