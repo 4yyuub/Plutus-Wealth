@@ -3,164 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plutus Wealth - Private, offline personal budget app</title>
+<title>Plutus Wealth — Private, offline personal budget app</title>
 <meta name="description" content="Plutus Wealth is a personal budget app that keeps everything on your phone. No account, no internet, no tracking. Budgets, savings goals, recurring payments and reports in 9 languages.">
 <link rel="icon" type="image/png" href="logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Plutus Wealth - Small Wins, Wise Wealth">
+<meta property="og:title" content="Plutus Wealth — Small Wins, Wise Wealth">
 <meta property="og:description" content="Every account. Every category. Finally clear. A private budget app, 100% offline.">
 <meta property="og:image" content="https://plutuswealth.app/img/share.jpg">
 <meta property="og:url" content="https://plutuswealth.app/">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  @font-face { font-family:"Fraunces"; src:url("Fraunces-Variable.ttf") format("truetype");
-               font-weight:100 900; font-display:swap; }
-  /* Palette reprise de lib/app/theme.dart (thème sombre). */
-  :root { --bg:#061A22; --bg2:#08202A; --card:#0C2A35; --line:#1C4757; --gold:#E8B84A;
-          --gold-light:#F5D98B; --text:#F8F6EF; --muted:#A9B2AE; --jade:#4FC2A0; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--text); overflow-x:hidden;
-         font:16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  a { color:var(--gold); }
-  img { display:block; max-width:100%; height:auto; }
-  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
-  .serif { font-family:"Fraunces", Georgia, serif; font-weight:600; }
-
-  /* ---------- Navigation ---------- */
-  nav.top { position:sticky; top:0; z-index:10; background:rgba(6,26,34,.88);
-            backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
-  nav.top .wrap { display:flex; align-items:center; height:72px; gap:28px; }
-  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
-  .brand img { width:36px; height:auto; }
-  .brand-name { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:1.05rem;
-                letter-spacing:.26em; color:var(--gold); margin:0; line-height:1.1; }
-  .brand-tag { margin:2px 0 0; color:var(--gold-light); font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; }
-  nav.top .links { margin-left:auto; display:flex; align-items:center; gap:26px; }
-  nav.top .links a { color:var(--muted); text-decoration:none; font-size:.92rem; }
-  nav.top .links a:hover { color:var(--gold); }
-
-  /* ---------- Badge Google Play ---------- */
-  .play-badge { display:inline-flex; align-items:center; gap:12px; background:#000; color:#fff;
-                border:1px solid #A6A6A6; border-radius:8px; padding:9px 20px 9px 14px;
-                text-decoration:none; transition:border-color .15s, transform .15s; }
-  .play-badge:hover { border-color:#fff; transform:translateY(-1px); }
-  .play-badge svg { width:30px; height:33px; flex:none; }
-  .play-badge .t { line-height:1.05; white-space:nowrap; }
-  .brand-tag { white-space:nowrap; }
-  .play-badge small { display:block; font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; }
-  .play-badge strong { display:block; font-size:1.42rem; font-weight:500; letter-spacing:-.01em; }
-  .play-badge.sm { padding:6px 14px 6px 10px; gap:9px; border-radius:6px; }
-  .play-badge.sm svg { width:20px; height:22px; }
-  .play-badge.sm small { font-size:.52rem; }
-  .play-badge.sm strong { font-size:1rem; }
-  .soon { display:block; margin-top:10px; font-size:.78rem; color:var(--muted); letter-spacing:.04em; }
-
-  .btn-ghost { display:inline-flex; align-items:center; padding:13px 22px; border-radius:4px;
-               border:1px solid var(--line); color:var(--text); text-decoration:none; font-weight:600; font-size:.95rem; }
-  .btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
-
-  /* ---------- Hero ---------- */
-  .hero { position:relative; padding:72px 0 40px;
-          background:radial-gradient(ellipse 60% 55% at 72% 45%, rgba(232,184,74,.10), transparent 70%); }
-  .hero .wrap { display:grid; grid-template-columns:1fr 1.05fr; gap:40px; align-items:center; }
-  .eyebrow { color:var(--gold); font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; margin:0 0 20px; }
-  .hero h1 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:clamp(2.4rem, 5vw, 3.9rem);
-             line-height:1.05; margin:0 0 22px; letter-spacing:-.015em; }
-  .hero p.lead { color:var(--muted); font-size:1.13rem; max-width:500px; margin:0 0 34px; }
-  .hero .ctas { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; }
-  .trust { display:flex; gap:22px; flex-wrap:wrap; margin-top:34px; color:var(--muted); font-size:.88rem; }
-  .trust span::before { content:"✓"; color:var(--jade); margin-right:7px; font-weight:700; }
-
-  /* Éventail de téléphones */
-  .phones { position:relative; height:620px; }
-  .phone { position:absolute; top:50%; left:50%; width:270px; border-radius:34px; padding:7px;
-           background:#020D12; border:1px solid #2A5566;
-           box-shadow:0 30px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(232,184,74,.14); overflow:hidden; }
-  .phone img { border-radius:27px; width:100%; }
-  .phone.center { z-index:3; transform:translate(-50%,-50%); }
-  .phone.left   { z-index:2; transform:translate(-112%,-46%) rotate(-8deg) scale(.86); opacity:.9; }
-  .phone.right  { z-index:2; transform:translate(12%,-46%) rotate(8deg) scale(.86); opacity:.9; }
-
-  /* ---------- Sections ---------- */
-  section.block { padding:96px 0; }
-  section.alt { background:var(--bg2); }
-  .section-head { max-width:640px; margin:0 auto 56px; text-align:center; }
-  .section-head .eyebrow { margin-bottom:14px; }
-  .section-head h2 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:clamp(1.9rem,3.6vw,2.6rem); margin:0 0 14px; line-height:1.12; }
-  .section-head p { color:var(--muted); margin:0; font-size:1.06rem; }
-
-  /* Visite de l'app : capture + texte en alternance */
-  .tour { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; margin-bottom:96px; }
-  .tour:last-child { margin-bottom:0; }
-  .tour.flip .shot { order:2; }
-  .tour .shot { justify-self:center; }
-  .tour .shot .phone { position:static; transform:none; width:280px; }
-  .tour h3 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:2rem; margin:0 0 14px; line-height:1.15; }
-  .tour .kicker { color:var(--gold); font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; margin:0 0 12px; }
-  .tour p { color:var(--muted); margin:0 0 22px; font-size:1.05rem; max-width:440px; }
-  .tour ul { list-style:none; margin:0; padding:0; }
-  .tour li { padding:7px 0 7px 26px; position:relative; }
-  .tour li::before { content:""; position:absolute; left:4px; top:16px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
-
-  /* Grille de fonctionnalités */
-  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
-  .feature { background:var(--card); border-radius:4px; padding:28px 26px; }
-  .feature .num { font-family:"Fraunces", Georgia, serif; color:var(--gold); font-size:.95rem; letter-spacing:.1em; }
-  .feature h3 { margin:10px 0 8px; font-size:1.06rem; }
-  .feature p { margin:0; color:var(--muted); font-size:.95rem; }
-
-  /* Confidentialité */
-  .privacy-band { background:var(--card); border-radius:4px; padding:52px;
-                  display:grid; grid-template-columns:1.15fr 1fr; gap:48px; align-items:center; }
-  .privacy-band h2 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:2.1rem; margin:0 0 14px; line-height:1.15; }
-  .privacy-band p { color:var(--muted); margin:0 0 26px; }
-  .checklist { list-style:none; margin:0; padding:0; }
-  .checklist li { padding:12px 0; display:flex; gap:12px; }
-  .checklist li::before { content:"✕"; color:var(--gold); font-weight:700; width:16px; flex:none; }
-  .checklist li.yes::before { content:"✓"; color:var(--jade); }
-
-  /* Langues */
-  .langs { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
-  .langs span { background:var(--card); border-radius:3px; padding:9px 18px; font-size:.95rem; }
-
-  /* Bannière finale */
-  .banner { border-radius:4px; overflow:hidden; box-shadow:0 30px 70px rgba(0,0,0,.45); }
-  .final { text-align:center; padding-top:64px; }
-  .final h2 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:clamp(1.9rem,3.6vw,2.6rem); margin:0 0 12px; }
-  .final p { color:var(--muted); margin:0 0 30px; }
-  .final .ctas { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; align-items:flex-start; }
-
-  /* Pied de page */
-  footer { padding:40px 0 52px; color:var(--muted); font-size:.88rem; background:var(--bg2); }
-  footer .wrap { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
-  footer .links { margin-left:auto; display:flex; gap:22px; flex-wrap:wrap; }
-  footer a { color:var(--muted); text-decoration:none; }
-  footer a:hover { color:var(--gold); }
-
-  @media (max-width: 900px) {
-    nav.top .links a:not(.play-badge) { display:none; }
-    .hero { padding-top:40px; }
-    .hero .wrap { grid-template-columns:1fr; }
-    .phones { height:520px; }
-    .phone { width:230px; }
-    .tour, .tour.flip { grid-template-columns:1fr; gap:36px; margin-bottom:72px; }
-    .tour.flip .shot { order:0; }
-    .tour .shot .phone { width:240px; }
-    .grid { grid-template-columns:1fr; }
-    .privacy-band { grid-template-columns:1fr; padding:32px 24px; gap:24px; }
-    section.block { padding:72px 0; }
-    footer .links { margin-left:0; }
-  }
-  @media (max-width: 520px) {
-    nav.top .brand-tag { display:none; }
-    .phones { height:440px; }
-    .phone { width:190px; border-radius:28px; }
-    .phone img { border-radius:22px; }
-    .phone.left  { transform:translate(-100%,-46%) rotate(-8deg) scale(.82); }
-    .phone.right { transform:translate(0%,-46%) rotate(8deg) scale(.82); }
-  }
-</style>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="site.js" defer></script>
 </head>
 <body>
 
@@ -199,7 +53,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-in">
       <p class="eyebrow">Personal budget app</p>
       <h1>Every account.<br>Every category.<br>Finally clear.</h1>
       <p class="lead">Plutus shows your net worth, budgets and spending in one calm place,
@@ -221,25 +75,25 @@
         <span>9 languages</span>
       </div>
     </div>
-    <div class="phones" aria-hidden="true">
+    <div class="phones" aria-hidden="true"><div class="phones-float">
       <div class="phone left"><img src="img/screen-history.webp" alt="" width="720" height="1417"></div>
       <div class="phone center"><img src="img/screen-home.webp" alt="" width="720" height="1411"></div>
       <div class="phone right"><img src="img/screen-accounts.webp" alt="" width="720" height="1416"></div>
-    </div>
+    </div></div>
   </div>
 </header>
 
 <section class="block" id="tour">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="eyebrow">The app</p>
       <h2>Know exactly where it goes.</h2>
       <p>Four screens. Everything you need to understand your money, nothing that gets in the way.</p>
     </div>
 
     <div class="tour">
-      <div class="shot"><div class="phone"><img src="img/screen-home.webp" alt="Plutus home screen: net worth card, income, expenses and monthly budgets" width="720" height="1411" loading="lazy"></div></div>
-      <div>
+      <div class="shot reveal from-left"><div class="phone"><img src="img/screen-home.webp" alt="Plutus home screen: net worth card, income, expenses and monthly budgets" width="720" height="1411" loading="lazy"></div></div>
+      <div class="reveal" style="--d:.15s">
         <p class="kicker">Home</p>
         <h3>Your month, at a glance.</h3>
         <p>Net worth, income and expenses on a single card, and every budget with a progress bar
@@ -253,8 +107,8 @@
     </div>
 
     <div class="tour flip">
-      <div class="shot"><div class="phone"><img src="img/screen-history.webp" alt="Plutus history screen: transactions grouped by day with search" width="720" height="1417" loading="lazy"></div></div>
-      <div>
+      <div class="shot reveal from-right"><div class="phone"><img src="img/screen-history.webp" alt="Plutus history screen: transactions grouped by day with search" width="720" height="1417" loading="lazy"></div></div>
+      <div class="reveal" style="--d:.15s">
         <p class="kicker">History</p>
         <h3>Every transaction, easy to find.</h3>
         <p>Your transactions grouped by day, with daily totals. Search by note, category or amount,
@@ -268,8 +122,8 @@
     </div>
 
     <div class="tour">
-      <div class="shot"><div class="phone"><img src="img/screen-accounts.webp" alt="Plutus accounts screen: bank, savings, cash and brokerage balances" width="720" height="1416" loading="lazy"></div></div>
-      <div>
+      <div class="shot reveal from-left"><div class="phone"><img src="img/screen-accounts.webp" alt="Plutus accounts screen: bank, savings, cash and brokerage balances" width="720" height="1416" loading="lazy"></div></div>
+      <div class="reveal" style="--d:.15s">
         <p class="kicker">Accounts</p>
         <h3>All your money, in one list.</h3>
         <p>Bank, joint, savings, cash and investments, each with its live balance. Track the gain
@@ -283,8 +137,8 @@
     </div>
 
     <div class="tour flip">
-      <div class="shot"><div class="phone"><img src="img/screen-report.webp" alt="Plutus report screen: expenses donut chart, income, savings rate" width="720" height="1411" loading="lazy"></div></div>
-      <div>
+      <div class="shot reveal from-right"><div class="phone"><img src="img/screen-report.webp" alt="Plutus report screen: expenses donut chart, income, savings rate" width="720" height="1411" loading="lazy"></div></div>
+      <div class="reveal" style="--d:.15s">
         <p class="kicker">Report</p>
         <h3>See where the money went.</h3>
         <p>A clear breakdown by category, your income versus expenses and your savings rate,
@@ -301,23 +155,23 @@
 
 <section class="block alt" id="features">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="eyebrow">Features</p>
       <h2>Everything you need. Nothing you don't.</h2>
       <p>Built for the small daily wins that add up.</p>
     </div>
     <div class="grid">
-      <div class="feature"><span class="num">01</span><h3>Multiple accounts</h3>
+      <div class="feature reveal" style="--d:0.0s"><span class="num">01</span><h3>Multiple accounts</h3>
         <p>Cash, bank, savings, investments. Every balance and your total net worth at a glance.</p></div>
-      <div class="feature"><span class="num">02</span><h3>Monthly budgets</h3>
+      <div class="feature reveal" style="--d:0.1s"><span class="num">02</span><h3>Monthly budgets</h3>
         <p>Set a limit per category and see exactly how much is left before the month ends.</p></div>
-      <div class="feature"><span class="num">03</span><h3>Savings goals</h3>
+      <div class="feature reveal" style="--d:0.2s"><span class="num">03</span><h3>Savings goals</h3>
         <p>Goals live on your real accounts, so your money is never counted twice.</p></div>
-      <div class="feature"><span class="num">04</span><h3>Recurring payments</h3>
+      <div class="feature reveal" style="--d:0.0s"><span class="num">04</span><h3>Recurring payments</h3>
         <p>Rent, subscriptions, salary. Plan them once and get a reminder when they're due.</p></div>
-      <div class="feature"><span class="num">05</span><h3>Clear reports</h3>
+      <div class="feature reveal" style="--d:0.1s"><span class="num">05</span><h3>Clear reports</h3>
         <p>Monthly, yearly or custom periods, with charts and a PDF report you can share.</p></div>
-      <div class="feature"><span class="num">06</span><h3>Backup on your terms</h3>
+      <div class="feature reveal" style="--d:0.2s"><span class="num">06</span><h3>Backup on your terms</h3>
         <p>Export to CSV or a JSON backup, restore it on a new phone, keep it wherever you like.</p></div>
     </div>
   </div>
@@ -325,7 +179,7 @@
 
 <section class="block" id="privacy">
   <div class="wrap">
-    <div class="privacy-band">
+    <div class="privacy-band reveal zoom">
       <div>
         <p class="eyebrow">Privacy</p>
         <h2>Private by design, not by promise.</h2>
@@ -346,12 +200,12 @@
 
 <section class="block alt">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="eyebrow">Languages</p>
       <h2>Speaks your language.</h2>
       <p>Fully translated, with right-to-left support for Arabic and local number and date formats.</p>
     </div>
-    <div class="langs">
+    <div class="langs reveal" style="--d:.1s">
       <span>English</span><span>Français</span><span>Español</span><span>العربية</span><span>Português</span>
       <span>Русский</span><span>中文</span><span>हिन्दी</span><span>বাংলা</span>
     </div>
@@ -360,8 +214,7 @@
 
 <section class="block">
   <div class="wrap">
-    <div class="banner"><img src="img/banner.webp" alt="Plutus app screens: history, report, home and accounts" width="1600" height="667" loading="lazy"></div>
-    <div class="final">
+    <div class="final reveal">
       <h2>Small wins. Wise wealth.</h2>
       <p>Plutus is coming soon to Google Play.</p>
       <div class="ctas">

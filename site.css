@@ -1,0 +1,269 @@
+/* Feuille de style partagée : page d'accueil et politique de confidentialité. */
+  @font-face { font-family:"Fraunces"; src:url("Fraunces-Variable.ttf") format("truetype");
+               font-weight:100 900; font-display:swap; }
+  /* Palette reprise de lib/app/theme.dart (thème sombre). */
+  :root { --bg:#061A22; --bg2:#08202A; --card:#0C2A35; --line:#1C4757; --gold:#E8B84A;
+          --gold-light:#F5D98B; --text:#F8F6EF; --muted:#A9B2AE; --jade:#4FC2A0; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); overflow-x:hidden;
+         font:16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color:var(--gold); }
+  img { display:block; max-width:100%; height:auto; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+  .serif { font-family:"Fraunces", Georgia, serif; font-weight:600; }
+
+  /* ---------- Navigation ---------- */
+  nav.top { position:sticky; top:0; z-index:10; background:rgba(6,26,34,.88);
+            backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+  nav.top .wrap { display:flex; align-items:center; height:72px; gap:28px; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .brand img { width:36px; height:auto; }
+  .brand-name { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:1.05rem;
+                letter-spacing:.26em; color:var(--gold); margin:0; line-height:1.1; }
+  .brand-tag { margin:2px 0 0; color:var(--gold-light); font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; }
+  nav.top .links { margin-left:auto; display:flex; align-items:center; gap:26px; }
+  nav.top .links a { color:var(--muted); text-decoration:none; font-size:.92rem; }
+  nav.top .links a:hover { color:var(--gold); }
+
+  /* ---------- Badge Google Play ---------- */
+  .play-badge { display:inline-flex; align-items:center; gap:12px; background:#000; color:#fff;
+                border:1px solid #A6A6A6; border-radius:8px; padding:9px 20px 9px 14px;
+                text-decoration:none; transition:border-color .15s, transform .15s; }
+  .play-badge:hover { border-color:#fff; transform:translateY(-1px); }
+  .play-badge svg { width:30px; height:33px; flex:none; }
+  .play-badge .t { line-height:1.05; white-space:nowrap; }
+  .brand-tag { white-space:nowrap; }
+  .play-badge small { display:block; font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; }
+  .play-badge strong { display:block; font-size:1.42rem; font-weight:500; letter-spacing:-.01em; }
+  .play-badge.sm { padding:6px 14px 6px 10px; gap:9px; border-radius:6px; }
+  .play-badge.sm svg { width:20px; height:22px; }
+  .play-badge.sm small { font-size:.52rem; }
+  .play-badge.sm strong { font-size:1rem; }
+  .soon { display:block; margin-top:10px; font-size:.78rem; color:var(--muted); letter-spacing:.04em; }
+
+  .btn-ghost { display:inline-flex; align-items:center; padding:13px 22px; border-radius:4px;
+               border:1px solid var(--line); color:var(--text); text-decoration:none; font-weight:600; font-size:.95rem; }
+  .btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* ---------- Hero ---------- */
+  .hero { position:relative; padding:72px 0 40px; }
+  .hero .wrap { display:grid; grid-template-columns:1fr 1.05fr; gap:40px; align-items:center; }
+  .eyebrow { color:var(--gold); font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; margin:0 0 20px; }
+  .hero h1 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:clamp(2.4rem, 5vw, 3.9rem);
+             line-height:1.05; margin:0 0 22px; letter-spacing:-.015em; }
+  .hero p.lead { color:var(--muted); font-size:1.13rem; max-width:500px; margin:0 0 34px; }
+  .hero .ctas { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; }
+  .trust { display:flex; gap:22px; flex-wrap:wrap; margin-top:34px; color:var(--muted); font-size:.88rem; }
+  .trust span::before { content:"✓"; color:var(--jade); margin-right:7px; font-weight:700; }
+
+  /* Éventail de téléphones */
+  .phones { position:relative; height:620px; }
+  .phone { position:absolute; top:50%; left:50%; width:270px; border-radius:34px; padding:7px;
+           background:#020D12; border:1px solid #2A5566;
+           box-shadow:0 30px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(232,184,74,.14); overflow:hidden; }
+  .phone img { border-radius:27px; width:100%; }
+  /* Position finale dans une variable : réutilisée par l'animation d'entrée. */
+  .phone.center { z-index:3; --tf:translate(-50%,-50%); transform:var(--tf); }
+  .phone.left   { z-index:2; --tf:translate(-112%,-46%) rotate(-8deg) scale(.86); transform:var(--tf); opacity:.9; }
+  .phone.right  { z-index:2; --tf:translate(12%,-46%) rotate(8deg) scale(.86); transform:var(--tf); opacity:.9; }
+
+  /* ---------- Sections ---------- */
+  section.block { padding:96px 0; }
+  section.alt { background:var(--bg2); }
+  .section-head { max-width:640px; margin:0 auto 56px; text-align:center; }
+  .section-head .eyebrow { margin-bottom:14px; }
+  .section-head h2 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:clamp(1.9rem,3.6vw,2.6rem); margin:0 0 14px; line-height:1.12; }
+  .section-head p { color:var(--muted); margin:0; font-size:1.06rem; }
+
+  /* Visite de l'app : capture + texte en alternance */
+  .tour { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; margin-bottom:96px; }
+  .tour:last-child { margin-bottom:0; }
+  .tour.flip .shot { order:2; }
+  .tour .shot { justify-self:center; }
+  .tour .shot .phone { position:static; transform:none; width:280px; }
+  .tour h3 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:2rem; margin:0 0 14px; line-height:1.15; }
+  .tour .kicker { color:var(--gold); font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; margin:0 0 12px; }
+  .tour p { color:var(--muted); margin:0 0 22px; font-size:1.05rem; max-width:440px; }
+  .tour ul { list-style:none; margin:0; padding:0; }
+  .tour li { padding:7px 0 7px 26px; position:relative; }
+  .tour li::before { content:""; position:absolute; left:4px; top:16px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+
+  /* Grille de fonctionnalités */
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .feature { background:var(--card); border-radius:4px; padding:28px 26px; }
+  .feature .num { font-family:"Fraunces", Georgia, serif; color:var(--gold); font-size:.95rem; letter-spacing:.1em; }
+  .feature h3 { margin:10px 0 8px; font-size:1.06rem; }
+  .feature p { margin:0; color:var(--muted); font-size:.95rem; }
+
+  /* Confidentialité */
+  .privacy-band { background:var(--card); border-radius:4px; padding:52px;
+                  display:grid; grid-template-columns:1.15fr 1fr; gap:48px; align-items:center; }
+  .privacy-band h2 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:2.1rem; margin:0 0 14px; line-height:1.15; }
+  .privacy-band p { color:var(--muted); margin:0 0 26px; }
+  .checklist { list-style:none; margin:0; padding:0; }
+  .checklist li { padding:12px 0; display:flex; gap:12px; }
+  .checklist li::before { content:"✕"; color:var(--gold); font-weight:700; width:16px; flex:none; }
+  .checklist li.yes::before { content:"✓"; color:var(--jade); }
+
+  /* Langues */
+  .langs { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .langs span { background:var(--card); border-radius:3px; padding:9px 18px; font-size:.95rem; }
+
+  /* Appel final */
+  .final { text-align:center; }
+  .final h2 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:clamp(1.9rem,3.6vw,2.6rem); margin:0 0 12px; }
+  .final p { color:var(--muted); margin:0 0 30px; }
+  .final .ctas { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+
+  /* Pied de page */
+  footer { padding:40px 0 52px; color:var(--muted); font-size:.88rem; background:var(--bg2); }
+  footer .wrap { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+  footer .links { margin-left:auto; display:flex; gap:22px; flex-wrap:wrap; }
+  footer a { color:var(--muted); text-decoration:none; }
+  footer a:hover { color:var(--gold); }
+
+  @media (max-width: 900px) {
+    nav.top .links a:not(.play-badge) { display:none; }
+    .hero { padding-top:40px; }
+    .hero .wrap { grid-template-columns:1fr; }
+    .phones { height:520px; }
+    .phone { width:230px; }
+    .tour, .tour.flip { grid-template-columns:1fr; gap:36px; margin-bottom:72px; }
+    .tour.flip .shot { order:0; }
+    .tour .shot .phone { width:240px; }
+    .grid { grid-template-columns:1fr; }
+    .privacy-band { grid-template-columns:1fr; padding:32px 24px; gap:24px; }
+    section.block { padding:72px 0; }
+    footer .links { margin-left:0; }
+  }
+  @media (max-width: 520px) {
+    nav.top .brand-tag { display:none; }
+    .phones { height:440px; }
+    .phone { width:190px; border-radius:28px; }
+    .phone img { border-radius:22px; }
+    .phone.left  { --tf:translate(-100%,-46%) rotate(-8deg) scale(.82); }
+    .phone.right { --tf:translate(0%,-46%) rotate(8deg) scale(.82); }
+  }
+
+
+/* =====================================================================
+   ANIMATIONS
+   Tout est désactivé si l'utilisateur a demandé « réduire les animations »
+   dans son système, et le contenu reste visible si JavaScript est coupé
+   (les états cachés ne s'appliquent que sous html.js).
+   ===================================================================== */
+:root { --ease:cubic-bezier(.2,.75,.2,1); }
+
+/* Barre de navigation : ombre discrète une fois la page défilée */
+nav.top { transition:background .3s, box-shadow .3s; }
+nav.top.scrolled { background:rgba(6,26,34,.96); box-shadow:0 10px 30px rgba(0,0,0,.35); }
+
+/* Apparition au défilement */
+html.js .reveal { opacity:0; transform:translateY(32px);
+  transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:var(--d, 0s); }
+html.js .reveal.from-left  { transform:translateX(-48px); }
+html.js .reveal.from-right { transform:translateX(48px); }
+html.js .reveal.zoom       { transform:scale(.94); }
+html.js .reveal.in { opacity:1; transform:none; }
+
+/* Entrée du héros au chargement, en cascade */
+@keyframes riseIn { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:none; } }
+html.js .hero-in > * { opacity:0; animation:riseIn 1s var(--ease) forwards; }
+html.js .hero-in > *:nth-child(1) { animation-delay:.10s; }
+html.js .hero-in > *:nth-child(2) { animation-delay:.22s; }
+html.js .hero-in > *:nth-child(3) { animation-delay:.36s; }
+html.js .hero-in > *:nth-child(4) { animation-delay:.50s; }
+html.js .hero-in > *:nth-child(5) { animation-delay:.64s; }
+
+/* Téléphones : montent puis s'ouvrent en éventail, puis flottent doucement */
+@keyframes phoneUp  { from { opacity:0; transform:translate(-50%,-38%) scale(.92); } to { opacity:1; transform:var(--tf); } }
+@keyframes phoneFan { from { opacity:0; transform:translate(-50%,-46%) scale(.8); }  to { opacity:.9; transform:var(--tf); } }
+@keyframes floaty   { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+html.js .phones .phone.center { animation:phoneUp 1.1s var(--ease) .25s both; }
+html.js .phones .phone.left,
+html.js .phones .phone.right  { animation:phoneFan 1.2s var(--ease) .75s both; }
+.phones-float { animation:floaty 7s ease-in-out 2s infinite; height:100%; position:relative; }
+
+/* Halo doré du héros qui respire lentement */
+@keyframes glow { 0%,100% { opacity:.75; } 50% { opacity:1; } }
+.hero::before { content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 45% 50% at 72% 48%, rgba(232,184,74,.10), transparent 70%);
+  animation:glow 8s ease-in-out infinite; }
+.hero > .wrap { position:relative; }
+
+/* Cartes et boutons */
+.feature { transition:transform .35s var(--ease), background .35s; }
+.feature:hover { transform:translateY(-5px); background:#0F3140; }
+.tour .phone { transition:transform .6s var(--ease), box-shadow .6s; }
+.tour .phone:hover { transform:translateY(-8px) rotate(-1deg); box-shadow:0 40px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(232,184,74,.3); }
+.btn-ghost { transition:border-color .2s, color .2s, transform .2s; }
+.btn-ghost:hover { transform:translateY(-1px); }
+.play-badge { position:relative; overflow:hidden; }
+.play-badge::after { content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.18), transparent);
+  transform:skewX(-20deg); transition:left .7s var(--ease); }
+.play-badge:hover::after { left:120%; }
+.langs span { transition:background .25s, color .25s, transform .25s; }
+.langs span:hover { background:#0F3140; color:var(--gold); transform:translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+  html.js .reveal, html.js .hero-in > * { opacity:1 !important; transform:none !important; }
+}
+
+/* =====================================================================
+   PAGE POLITIQUE DE CONFIDENTIALITÉ
+   ===================================================================== */
+.legal-hero { position:relative; padding:80px 0 56px; text-align:center;
+  background:radial-gradient(ellipse 55% 70% at 50% 0%, rgba(232,184,74,.09), transparent 70%); }
+.legal-hero h1 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:clamp(2.3rem,5vw,3.4rem);
+  line-height:1.08; margin:0 0 16px; letter-spacing:-.01em; }
+.legal-hero p.lead { color:var(--muted); font-size:1.1rem; max-width:600px; margin:0 auto 28px; }
+.legal-hero .eyebrow { margin-bottom:16px; }
+
+.lang-toggle { display:inline-flex; background:var(--card); border-radius:4px; padding:4px; gap:4px; }
+.lang-toggle button { font:inherit; font-size:.9rem; font-weight:600; color:var(--muted); background:transparent;
+  border:0; border-radius:3px; padding:8px 20px; cursor:pointer; transition:background .25s, color .25s; }
+.lang-toggle button[aria-pressed="true"] { background:var(--gold); color:#061A22; }
+.lang-toggle button:not([aria-pressed="true"]):hover { color:var(--text); }
+
+.highlights { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:64px; }
+.highlight { background:var(--card); border-radius:4px; padding:26px; }
+.highlight .ic { width:38px; height:38px; border-radius:4px; display:grid; place-items:center;
+  background:rgba(232,184,74,.12); color:var(--gold); font-size:1.1rem; margin-bottom:14px; }
+.highlight h3 { margin:0 0 6px; font-size:1.02rem; }
+.highlight p { margin:0; color:var(--muted); font-size:.93rem; }
+
+.legal { display:grid; grid-template-columns:240px 1fr; gap:56px; align-items:start; padding-bottom:96px; }
+.toc { position:sticky; top:100px; }
+.toc p { color:var(--gold); font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; margin:0 0 14px; }
+.toc ol { list-style:none; margin:0; padding:0; counter-reset:t; }
+.toc li { counter-increment:t; }
+.toc a { display:flex; gap:10px; padding:7px 0; color:var(--muted); text-decoration:none; font-size:.92rem; transition:color .2s, transform .2s; }
+.toc a::before { content:counter(t, decimal-leading-zero); color:#4F6B73; font-family:"Fraunces", Georgia, serif; font-size:.85rem; min-width:20px; }
+.toc a:hover { color:var(--text); transform:translateX(3px); }
+.toc a.active { color:var(--gold); }
+.toc a.active::before { color:var(--gold); }
+
+.policy-body { background:var(--card); border-radius:4px; padding:12px 48px 44px; }
+.policy-body .updated { color:var(--muted); font-size:.88rem; margin:28px 0 0; }
+.policy-body .intro { font-size:1.06rem; margin:16px 0 8px; }
+.policy-body section { padding-top:34px; scroll-margin-top:96px; }
+.policy-body h2 { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:1.35rem; color:var(--text); margin:0 0 10px; display:flex; gap:12px; align-items:baseline; }
+.policy-body h2 span { color:var(--gold); font-size:1rem; }
+.policy-body p { color:#D3D8D4; margin:0 0 10px; }
+.policy-body code { background:var(--bg); border-radius:2px; padding:1px 6px; font-size:.88em; color:var(--gold-light); }
+.policy-body a { color:var(--gold); }
+
+/* Avant que le script choisisse la langue, seule la version anglaise s'affiche (pas de clignotement). */
+html.js:not(.lang-ready) [data-lang-block="fr"] { display:none; }
+[data-lang-block][hidden] { display:none; }
+
+@media (max-width: 900px) {
+  .highlights { grid-template-columns:1fr; margin-bottom:40px; }
+  .legal { grid-template-columns:1fr; gap:24px; padding-bottom:72px; }
+  .toc { position:static; background:var(--card); border-radius:4px; padding:20px 22px; }
+  .policy-body { padding:4px 22px 30px; }
+  .legal-hero { padding:48px 0 40px; }
+}
