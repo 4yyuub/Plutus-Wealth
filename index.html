@@ -5,22 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plutus Wealth — Privacy Policy</title>
 <meta name="description" content="Privacy policy of the Plutus Wealth personal budget app. All data stays on your phone.">
+<link rel="icon" type="image/png" href="logo.png">
 <style>
-  :root { --bg:#061A22; --card:#0C2731; --gold:#C9A45C; --text:#E8E4DA; --muted:#9FB0B5; }
+  /* Fraunces : même police de titres que l'app, servie localement
+     (aucune requête vers un service tiers, cohérent avec la politique). */
+  @font-face { font-family:"Fraunces"; src:url("Fraunces-Variable.ttf") format("truetype");
+               font-weight:100 900; font-display:swap; }
+  /* Palette reprise de lib/app/theme.dart (thème sombre). */
+  :root { --bg:#061A22; --card:#0C2A35; --line:#1C4757; --gold:#E8B84A;
+          --gold-light:#F5D98B; --text:#F8F6EF; --muted:#A9B2AE; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--text);
          font:16px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   main { max-width:760px; margin:0 auto; padding:40px 20px 80px; }
-  header { border-bottom:1px solid #1E3B45; padding-bottom:20px; margin-bottom:28px; }
-  h1 { font-family: Georgia, "Times New Roman", serif; color:var(--gold); font-size:2rem; margin:0 0 6px; }
-  h2 { font-size:1.15rem; color:var(--gold); margin:32px 0 8px; }
-  .updated { color:var(--muted); font-size:.9rem; margin:0; }
+
+  /* Lockup de marque, identique au BrandBar de l'app : logo + PLUTUS + devise */
+  header { display:flex; align-items:center; gap:16px;
+           border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:28px; }
+  header img { width:56px; height:auto; display:block; }
+  .brand-name { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:1.5rem;
+                letter-spacing:.26em; color:var(--gold); margin:0; line-height:1.1; }
+  .brand-tag { margin:4px 0 0; color:var(--gold-light); font-size:.72rem;
+               letter-spacing:.14em; text-transform:uppercase; }
+
+  h2 { font-size:1.1rem; color:var(--gold); margin:30px 0 8px; }
+  h2.title { font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:1.6rem; margin-top:24px; }
+  .updated { color:var(--muted); font-size:.9rem; margin:0 0 16px; }
   .lang { margin:0 0 20px; }
-  .lang a { color:var(--gold); margin-right:14px; text-decoration:none; font-weight:600; }
-  .lang a:hover { text-decoration:underline; }
-  section.policy { background:var(--card); border-radius:14px; padding:6px 24px 24px; margin-bottom:40px; }
+  .lang a { color:var(--gold); margin-right:6px; text-decoration:none; font-weight:600; font-size:.9rem;
+            border:1px solid var(--line); border-radius:3px; padding:4px 12px; display:inline-block; }
+  .lang a:hover { border-color:var(--gold); }
+  section.policy { background:var(--card); border:1px solid var(--line); border-radius:4px;
+                   padding:4px 28px 24px; margin-bottom:32px; }
   p { margin:0 0 10px; }
   a { color:var(--gold); }
+  code { background:var(--bg); border-radius:2px; padding:1px 5px; font-size:.9em; }
   footer { color:var(--muted); font-size:.85rem; text-align:center; }
 </style>
 </head>
@@ -28,15 +47,18 @@
 <main>
 
 <header>
-  <h1>Plutus Wealth</h1>
-  <p class="updated">Small Wins, Wise Wealth</p>
+  <img src="logo.png" alt="Plutus logo">
+  <div>
+    <h1 class="brand-name">PLUTUS</h1>
+    <p class="brand-tag">Small Wins, Wise Wealth</p>
+  </div>
 </header>
 
 <nav class="lang"><a href="#en">English</a><a href="#fr">Français</a></nav>
 
 <!-- ============================ ENGLISH ============================ -->
 <section class="policy" id="en" lang="en">
-  <h2 style="font-size:1.5rem">Privacy Policy</h2>
+  <h2 class="title">Privacy Policy</h2>
   <p class="updated">Last updated: December 1, 2026</p>
 
   <p>This policy describes how the <strong>Plutus Wealth</strong> mobile app (package
@@ -86,12 +108,12 @@
   and shipped inside a new version of the app.</p>
 
   <h2>10. Contact</h2>
-  <p>Questions about this policy: <a href="mailto:plutuswealth.contact@gmail.com">PlutusWealth.Contact@gmail.com</a></p>
+  <p>Questions about this policy: <a href="mailto:PlutusWealth.Contact@gmail.com">PlutusWealth.Contact@gmail.com</a></p>
 </section>
 
 <!-- ============================ FRANÇAIS ============================ -->
 <section class="policy" id="fr" lang="fr">
-  <h2 style="font-size:1.5rem">Politique de confidentialité</h2>
+  <h2 class="title">Politique de confidentialité</h2>
   <p class="updated">Dernière mise à jour : 1er décembre 2026</p>
 
   <p>Cette politique décrit comment l'application mobile <strong>Plutus Wealth</strong> (paquet
@@ -144,7 +166,7 @@
   et livrée avec une nouvelle version de l'appli.</p>
 
   <h2>10. Contact</h2>
-  <p>Questions sur cette politique : <a href="mailto:plutuswealth.contact@gmail.com">PlutusWealth.Contact@gmail.com</a></p>
+  <p>Questions sur cette politique : <a href="mailto:PlutusWealth.Contact@gmail.com">PlutusWealth.Contact@gmail.com</a></p>
 </section>
 
 <footer>© 2026 Plutus Wealth</footer>
