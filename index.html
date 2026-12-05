@@ -13,6 +13,50 @@
 <meta property="og:url" content="https://plutuswealth.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site.css">
+<style>
+/* ===== Responsive fixes (phones & small tablets) =====
+   Kept after site.css so it wins. You can move this block
+   to the end of site.css if you prefer. */
+
+/* Nothing may push the page sideways (the Play badge was overflowing) */
+html, body { overflow-x: clip; }
+h1, h2, h3 { overflow-wrap: break-word; }
+
+/* Nav: logo on one side, actions on the other, never overlapping */
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+nav.top .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; }
+nav.top .brand > div { min-width: 0; }
+nav.top .brand-name { white-space: nowrap; }
+nav.top .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  nav.top .links { display: none; }
+}
+
+@media (max-width: 640px) {
+  /* The hero already shows a big Google Play badge right below */
+  nav.top .play-badge.sm { display: none; }
+
+  nav.top .brand img { width: 40px; height: auto; }
+  nav.top .brand-name { font-size: 1rem; letter-spacing: .16em; }
+  nav.top .brand-tag { display: none; }
+
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.1; }
+
+  .tour, .tour.flip { grid-template-columns: 1fr; flex-direction: column; }
+  .grid { grid-template-columns: 1fr; }
+  .langs { flex-wrap: wrap; justify-content: center; }
+
+  footer .wrap { flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  footer .links { flex-wrap: wrap; justify-content: center; gap: 12px; }
+  footer .links a { overflow-wrap: anywhere; }
+}
+
+/* Very narrow phones: keep just the logo image */
+@media (max-width: 360px) {
+  nav.top .brand > div { display: none; }
+}
+</style>
 <script>
   // Applique la langue enregistrée avant l'affichage (évite un éclair d'anglais).
   document.documentElement.classList.add("js");
