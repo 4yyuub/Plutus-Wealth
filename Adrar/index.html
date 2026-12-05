@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrar Agency · Agence marketing</title>
+<meta name="description" content="Adrar Agency, agence marketing au Maroc : sites web pour restaurants et cafés à prix fixes en DH, fiche Google Maps, réseaux sociaux, publicité digitale et identité visuelle.">
+<meta name="theme-color" content="#061A22">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/site.webmanifest">
+<!-- Partage sur les réseaux : adresse finale du site -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adrar Agency · Agence marketing">
+<meta property="og:description" content="Votre marque mérite une plus belle vue. Sites web pour restaurants et cafés, Google Maps, contenus et publicité.">
+<meta property="og:image" content="https://plutuswealth.app/adraragency/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Syne";src:url("fonts/Syne-Variable.woff2") format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/DMSans-Variable.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Noto Sans Tifinagh";src:url("fonts/NotoSansTifinagh-Regular.woff2") format("woff2");unicode-range:U+2D30-2D7F;font-display:swap}
+:root{
+  --bg:#061a22;--surface:#0c2a35;--surface-raised:#123544;--line:#1c4757;
+  --ink:#f8f6ef;--ink-muted:#a9b2ae;--henna:#d9774b;--henna-hover:#e68b61;--on-henna:#061a22;
+  --gold:#e8b84a;--focus:#e8b84a;
+  --display:"Syne","Noto Sans Tifinagh","DM Sans",system-ui,sans-serif;
+  --sans:"DM Sans","Noto Sans Tifinagh",system-ui,sans-serif;
+  --tif:"Noto Sans Tifinagh","DM Sans",sans-serif;
+  --r-sm:0;--r-md:2px;--r-lg:2px;
+  --ridge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpolyline points='0,18 12,6 24,18 36,6 48,18' fill='none' stroke='%23D9774B' stroke-width='2.5'/%3E%3Cpolyline points='0,42 12,30 24,42 36,30 48,42' fill='none' stroke='%231C4757' stroke-width='2.5'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--henna)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-sm)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--henna);color:var(--on-henna);padding:8px 14px;border-radius:var(--r-md);z-index:20}
+.skip:focus{left:16px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;letter-spacing:-.015em;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:22px;line-height:1.25;letter-spacing:0}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 16px}
+.tif{font-family:var(--tif);letter-spacing:.2em;text-transform:none}
+.lead{font-size:19px;color:var(--ink-muted);max-width:560px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:var(--r-md);font:500 16px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s}
+.btn-primary{background:var(--henna);color:var(--on-henna)}
+.btn-primary:hover{background:var(--henna-hover)}
+.btn-secondary{border-color:var(--ink-muted);color:var(--ink)}
+.btn-secondary:hover{background:var(--surface)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo svg{width:188px;height:auto}
+nav ul{list-style:none;display:flex;align-items:center;gap:32px;margin:0;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--henna)}
+nav .btn{height:42px;font-size:15px;color:var(--on-henna)}
+nav .btn:hover{color:var(--on-henna)}
+.menu-btn{display:none;background:none;border:1px solid var(--ink-muted);color:var(--ink);border-radius:var(--r-md);height:42px;padding:0 14px;font:500 15px var(--sans);cursor:pointer}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:88px;padding-bottom:96px}
+.hero h1{font-size:clamp(44px,6.2vw,76px);line-height:1;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--henna)}
+.hero .lead{margin:24px 0 0}
+.art{position:relative;height:440px}
+.art div{position:absolute;border-radius:var(--r-md)}
+.art .slab{left:0;top:0;width:38%;height:88%;background:var(--henna)}
+.art .relief{left:43%;top:0;width:34%;height:12%;background:var(--line)}
+.art .signal{left:81%;top:0;width:12%;height:12%;background:var(--gold)}
+.art .snow{left:43%;top:17%;width:57%;height:71%;background:var(--ink);overflow:hidden}
+.art .snow::after{content:"";position:absolute;left:8%;right:0;top:30%;height:96px;background:repeating-linear-gradient(transparent 0 0);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='32'%3E%3Cpolyline points='0,22 12,10 24,22 36,10 48,22' fill='none' stroke='%23D9774B' stroke-width='3'/%3E%3C/svg%3E");background-repeat:repeat}
+.art .slab::after{content:"";position:absolute;left:8%;right:8%;bottom:14%;height:64px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='32'%3E%3Cpolyline points='0,22 12,10 24,22 36,10 48,22' fill='none' stroke='%23061A22' stroke-width='3'/%3E%3C/svg%3E")}
+.ridge{height:48px;background-image:var(--ridge);background-repeat:repeat-x;margin:0}
+
+/* sections */
+section{padding:104px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.head p{margin:0;color:var(--ink-muted);font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:28px}
+.card p{color:var(--ink-muted);margin:12px 0 0;font-size:16px}
+.ico{width:52px;height:52px;border-radius:var(--r-md);background:var(--henna);display:grid;place-items:center;margin-bottom:24px}
+.ico svg{width:26px;height:26px;stroke:var(--on-henna);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* method: the steps climb */
+.method{background:var(--surface)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start;list-style:none;padding:0;margin:0}
+.step{background:var(--bg);border-radius:var(--r-lg);padding:28px}
+.step:nth-child(1){margin-top:120px}.step:nth-child(2){margin-top:80px}.step:nth-child(3){margin-top:40px}.step:nth-child(4){margin-top:0}
+.step .n{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--henna);margin-bottom:20px}
+.step:last-child .n{color:var(--gold)}
+.step p{color:var(--ink-muted);margin:12px 0 0;font-size:16px}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.big-tif{font-family:var(--tif);font-size:clamp(64px,10vw,120px);line-height:1;color:var(--henna);letter-spacing:.1em;margin:0}
+.about .cap{color:var(--ink-muted);margin:16px 0 0}
+.about p.txt{font-size:19px;margin:0 0 32px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:16px;list-style:none;padding:0;margin:0}
+.values li{background:var(--surface);border-radius:var(--r-lg);padding:20px 22px}
+.values strong{display:block;font-family:var(--display);font-size:18px;margin-bottom:4px}
+.values span{color:var(--ink-muted);font-size:15px}
+
+/* contact */
+.cta{background:var(--henna);color:var(--on-henna);border-radius:var(--r-lg);padding:72px 64px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(36px,5vw,60px)}
+.cta p{margin:20px 0 0;font-size:19px;max-width:520px}
+.cta .btn-row{margin:0;flex-direction:column;align-items:stretch}
+.btn-night{background:var(--bg);color:var(--ink)}
+.btn-night:hover{background:var(--surface)}
+.btn-outline-night{border-color:var(--on-henna);color:var(--on-henna)}
+.btn-outline-night:hover{background:rgba(6,26,34,.08)}
+.cta :focus-visible{outline-color:var(--bg)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:48px 0 40px}
+.ridge.end{margin-top:104px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-end}
+.foot .logo svg{width:210px}
+.foot p{margin:12px 0 0;color:var(--ink-muted);font-size:14px}
+.foot ul{list-style:none;display:flex;flex-wrap:wrap;gap:24px;margin:0;padding:0}
+.foot ul a{color:var(--ink-muted);text-decoration:none;font-size:15px}
+.foot ul a:hover{color:var(--henna)}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:56px;padding-bottom:64px}
+  .art{height:300px}
+  .head{grid-template-columns:1fr;gap:16px}
+  .cards,.steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(n){margin-top:0}
+  .about{grid-template-columns:1fr;gap:40px}
+  .cta{grid-template-columns:1fr;padding:48px 32px}
+}
+@media (max-width:760px){
+  .menu-btn{display:inline-flex;align-items:center}
+  nav ul{display:none;position:absolute;left:0;right:0;top:76px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:8px 24px 24px}
+  nav ul.open{display:flex}
+  nav li{width:100%}
+  nav li a:not(.btn){display:block;padding:14px 0;font-size:17px;border-bottom:1px solid var(--line)}
+  nav .btn{margin-top:16px;width:100%}
+  .cards,.steps,.values{grid-template-columns:1fr}
+  section{padding:72px 0}
+  .logo svg{width:160px}
+}
+
+/* ===== energy and motion ===== */
+:root{--ease:cubic-bezier(.2,.75,.2,1);--spring:cubic-bezier(.3,1.6,.5,1)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--henna);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+.bar{transition:height .35s var(--ease)}
+.logo svg{transition:width .35s var(--ease)}
+header.scrolled .bar{height:62px}
+header.scrolled .logo svg{width:158px}
+
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .ln>span{display:block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.rot{position:relative;height:1.1em;overflow:hidden;margin-bottom:-.06em}
+.rot em{position:absolute;left:0;top:0;white-space:nowrap;transform:translateY(115%);transition:transform .75s var(--ease)}
+.rot em.on{transform:none}
+.rot em.out{transform:translateY(-115%)}
+.hero .eyebrow,.hero .lead,.hero .btn-row{animation:fade .9s var(--ease) both}
+.hero .eyebrow{animation-delay:.05s}.hero .lead{animation-delay:.5s}.hero .btn-row{animation-delay:.65s}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}}
+
+.art div{translate:calc(var(--mx,0) * var(--k)) calc(var(--my,0) * var(--k));transition:translate .6s var(--ease)}
+.art .slab{--k:-16px;transform-origin:50% 0;animation:growY 1.1s var(--ease) .25s both}
+.art .snow{--k:10px;transform-origin:0 50%;animation:growX 1s var(--ease) .45s both}
+.art .relief{--k:22px;transform-origin:0 50%;animation:growX .8s var(--ease) .6s both}
+.art .signal{--k:30px;animation:pop .7s var(--spring) 1s both,bob 3.4s ease-in-out 1.8s infinite}
+.art .snow::after{animation:flow 5s linear infinite}
+.art .slab::after{animation:flow 7s linear infinite reverse}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes pop{from{transform:scale(0) rotate(-45deg)}}
+@keyframes bob{50%{transform:translateY(-12px) rotate(10deg)}}
+@keyframes flow{to{background-position:-48px 0}}
+
+.mq-wrap{overflow:hidden;padding:36px 0 8px}
+.marquee{background:var(--henna);color:var(--on-henna);transform:rotate(-2deg);margin:0 -40px;padding:22px 0}
+.track{display:flex;align-items:center;width:max-content;animation:marq 32s linear infinite}
+.track span{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,46px);line-height:1;white-space:nowrap;padding:0 32px}
+.track i{flex:none;width:14px;height:14px;background:var(--on-henna);transform:rotate(45deg)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.marquee:hover .track{animation-play-state:paused}
+.ridge{animation:flow 3.5s linear infinite}
+
+.js .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+.card,.step,.values li{transition:translate .35s var(--ease),background .35s,opacity .8s var(--ease),transform .8s var(--ease);transition-delay:0ms,0ms,var(--d,0ms),var(--d,0ms)}
+.card:hover,.values li:hover{translate:0 -8px;background:var(--surface-raised)}
+.step:hover{translate:0 -8px}
+.ico{transition:transform .45s var(--spring)}
+.card:hover .ico{transform:translateY(-2px)}
+.js .step.reveal{transform:translateY(90px)}
+.step{position:relative}
+.flag{position:absolute;right:20px;top:-30px;width:60px;transform:scale(0) translateY(10px);transform-origin:50% 100%}
+@keyframes popflag{to{transform:none}}
+.step.in .flag{animation:popflag .7s var(--spring) .9s forwards}
+
+.big-tif .ch{display:inline-block}
+.js .big-tif .ch{transform:translateY(70%) rotate(-8deg);opacity:0;transition:transform .8s var(--spring),opacity .6s var(--ease)}
+.big-tif.in .ch{transform:none;opacity:1}
+.big-tif .ch:nth-child(2){transition-delay:.08s}.big-tif .ch:nth-child(3){transition-delay:.16s}.big-tif .ch:nth-child(4){transition-delay:.24s}.big-tif .ch:nth-child(5){transition-delay:.32s}
+
+.cta>div{position:relative;z-index:1}
+.cta::before{content:"";position:absolute;right:0;top:0;width:48%;height:132px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='44'%3E%3Cpolyline points='0,30 12,14 24,30 36,14 48,30' fill='none' stroke='%23C4643A' stroke-width='4'/%3E%3C/svg%3E");animation:flow 4s linear infinite}
+.btn{transition:background .15s,translate .3s var(--ease)}
+.btn:hover{translate:0 -3px}
+.arr{display:inline-block;margin-left:10px;transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+
+@media (max-width:960px){.js .step.reveal{transform:translateY(40px)}.flag{width:48px}}
+
+/* ===== v2 : logo, étiquettes numérotées, boutons pilule ===== */
+.btn,.menu-btn{border-radius:var(--r-md)}
+.eyebrow .num{display:inline-flex;align-items:center;gap:10px}
+.eyebrow .num::before{content:"";width:7px;height:7px;background:var(--henna);border-radius:1px}
+.logo{display:block;line-height:0}
+
+/* ===== offres ===== */
+.light{--l-ink:#061a22;--l-muted:#4a5e63;--l-line:#e4dfd1;--l-accent:#a9532f;background:var(--ink);color:var(--l-ink)}
+.light .eyebrow{color:var(--l-muted)}
+.light .head p{color:var(--l-muted)}
+.light h2 em{font-style:normal;color:var(--l-accent)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--l-line);border-radius:var(--r-lg);padding:32px 28px;display:flex;flex-direction:column;position:relative}
+.plan .tag{font-size:13px;font-weight:500;color:var(--l-muted);margin:6px 0 0}
+.price{display:flex;align-items:baseline;gap:8px;margin:28px 0 4px;font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+.price b{font-size:52px;line-height:1;font-weight:700}
+.price span{font-size:20px}
+.price-note{font-size:14px;color:var(--l-muted);margin:0}
+.feat{list-style:none;padding:24px 0 0;margin:24px 0 28px;border-top:1px solid var(--l-line);display:grid;gap:12px;font-size:16px}
+.feat li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
+.feat li::before{content:"";width:16px;height:16px;margin-top:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolyline points='2.5,8.5 6.2,12 13.5,4' fill='none' stroke='%23D9774B' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan .btn{margin-top:auto}
+.btn-dark{background:var(--bg);color:var(--ink)}
+.btn-dark:hover{background:var(--surface)}
+.plan.featured{background:var(--bg);color:var(--ink);border-color:var(--bg);box-shadow:0 24px 48px -24px rgba(6,26,34,.55)}
+.plan.featured .tag,.plan.featured .price-note{color:var(--ink-muted)}
+.plan.featured .feat{border-color:var(--line)}
+.badge{position:absolute;top:-13px;left:28px;background:var(--gold);color:var(--bg);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:var(--r-md)}
+
+.launch{margin-top:20px;background:var(--bg);color:var(--ink);border-radius:var(--r-lg);padding:36px 40px;display:grid;grid-template-columns:1.3fr auto auto;gap:40px;align-items:center;position:relative;overflow:hidden}
+.launch::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--henna)}
+.launch h3{font-size:28px}
+.launch p{margin:10px 0 0;color:var(--ink-muted);font-size:16px}
+.launch .eyebrow{color:var(--gold);margin-bottom:10px}
+.launch .total{font-family:var(--display);font-weight:700;line-height:1;white-space:nowrap}
+.launch .total b{font-size:44px;letter-spacing:-.02em}
+.launch .total .cur{font-size:20px}
+.launch .total s{display:block;font:400 15px var(--sans);color:var(--ink-muted);margin-bottom:6px}
+.launch .total small{display:block;font:500 15px var(--sans);color:var(--gold);margin-top:8px}
+
+.extras{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:72px}
+.box{background:#fff;border:1px solid var(--l-line);border-radius:var(--r-lg);padding:28px}
+.box h3{font-size:20px;margin-bottom:6px}
+.box>p{color:var(--l-muted);font-size:15px;margin:0 0 16px}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--l-line);font-size:15px}
+.rows li span:last-child{font-weight:600;white-space:nowrap}
+.rows li small{display:block;color:var(--l-muted);font-size:13px;font-weight:400}
+.box.maps{background:var(--henna);border-color:var(--henna);color:var(--on-henna)}
+.box.maps>p{color:var(--on-henna);opacity:.85}
+.box.maps .rows li{border-color:rgba(6,26,34,.2)}
+.box.maps .rows small{color:var(--on-henna);opacity:.75}
+.pin{width:44px;height:44px;border-radius:var(--r-md);background:var(--bg);display:grid;place-items:center;margin-bottom:18px}
+.pin svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fine{margin:28px 0 0;font-size:14px;color:var(--l-muted)}
+
+/* ===== faq ===== */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.faq .lead{margin-top:20px;font-size:18px}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.3}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:var(--r-md);border:1px solid var(--line);display:grid;place-items:center;font:400 22px/1 var(--sans);color:var(--henna);transition:transform .3s var(--ease),background .3s}
+.qa details[open] summary::after{transform:rotate(45deg);background:var(--surface)}
+.qa summary:hover{color:var(--henna)}
+.qa details p{margin:0 0 24px;color:var(--ink-muted);max-width:620px}
+
+@media (max-width:960px){
+  .plans,.extras{grid-template-columns:1fr}
+  .plan.featured{order:-1}
+  .launch{grid-template-columns:1fr;gap:24px;padding:32px 28px}
+  .faq{grid-template-columns:1fr;gap:32px}
+}
+@media (max-width:760px){
+  .price b{font-size:44px}
+  .qa summary{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .ln>span,.art div{transform:none!important;translate:none!important}
+  .js .reveal,.js .big-tif .ch{opacity:1!important;transform:none!important}
+  .flag{transform:none!important}
+  .track{flex-wrap:wrap;width:auto}
+}
+
+#contact{padding-top:104px}
+@media (max-width:1020px){
+  .menu-btn{display:inline-flex;align-items:center}
+  nav ul{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:8px 24px 24px}
+  nav ul.open{display:flex}
+  nav li{width:100%}
+  nav li a:not(.btn){display:block;padding:14px 0;font-size:17px;border-bottom:1px solid var(--line)}
+  nav .btn{margin-top:16px;width:100%}
+}
+@media (max-width:760px){#contact{padding-top:72px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 713 256"><path fill="#E8B84A" d="M213.3,188.1 214.6,190.0 216.1,191.6 217.9,193.0 219.9,194.0 222.0,194.8 224.2,195.2 226.5,195.2 228.7,195.0 230.8,194.3 232.9,193.4 234.7,192.1 236.3,190.5 237.7,188.8 238.8,186.8 239.5,184.7 239.9,182.5 240.0,180.2 239.7,178.0 239.1,175.8 238.1,173.8 187.6,86.3 186.3,84.4 184.7,82.7 182.8,81.4 180.8,80.3 178.6,79.6 176.3,79.2 174.0,79.2 171.8,79.6 169.6,80.3 167.5,81.4 165.7,82.7 164.1,84.4 162.8,86.3 147.4,112.9 163.9,141.5 175.2,122.1Z"/><path fill="#D9774B" d="M94.4,98.5 146.2,188.1 147.4,190.0 149.0,191.6 150.7,193.0 152.7,194.0 154.8,194.8 157.0,195.2 159.3,195.2 161.5,195.0 163.7,194.3 165.7,193.4 167.5,192.1 169.2,190.5 170.5,188.8 171.6,186.8 172.4,184.7 172.8,182.5 172.8,180.2 172.5,178.0 171.9,175.8 170.9,173.8 106.8,62.7 105.5,60.8 103.9,59.2 102.1,57.8 100.0,56.7 97.8,56.0 95.6,55.6 93.3,55.6 91.0,56.0 88.8,56.7 86.8,57.8 84.9,59.2 83.3,60.8 82.0,62.7 17.9,173.8 16.9,175.8 16.3,178.0 16.0,180.2 16.1,182.5 16.5,184.7 17.2,186.8 18.3,188.8 19.7,190.5 21.3,192.1 23.1,193.4 25.2,194.3 27.3,195.0 29.5,195.2 31.8,195.2 34.0,194.8 36.1,194.0 38.1,193.0 39.9,191.6 41.4,190.0 42.7,188.1Z"/><path fill="#F8F6EF" d="M302.327482421875 168.0 328.915630859375 95.2H344.8165859375L371.361697265625 168.0H356.497111328125L336.783626953125 111.2408828125L317.02710546875 168.0ZM314.05081640625 151.4746640625 317.76607421875 140.5010390625H354.818587890625L358.4728828125 151.4746640625ZM393.40637109375 168.0V95.2H417.75658984375Q430.487626953125 95.2 438.7251455078125 99.7114443359375Q446.9626640625 104.22288867187501 450.9666640625 112.386888671875Q454.9706640625 120.550888671875 454.9706640625 131.625111328125Q454.9706640625 142.613259765625 450.9666640625 150.78622265625Q446.9626640625 158.959185546875 438.7251455078125 163.4795927734375Q430.487626953125 168.0 417.75658984375 168.0ZM407.446142578125 155.96489453125H416.999923828125Q425.96192578125 155.96489453125 431.10459375 153.0600419921875Q436.24726171875 150.155189453125 438.4330771484375 144.69155859375Q440.618892578125 139.227927734375 440.618892578125 131.625111328125Q440.618892578125 123.936220703125 438.4330771484375 118.481552734375Q436.24726171875 113.026884765625 431.10459375 110.0700322265625Q425.96192578125 107.11317968750001 416.999923828125 107.11317968750001H407.446142578125ZM479.41437109375 168.0V95.2H506.637107421875Q515.408958984375 95.2 521.1522548828125 98.2124072265625Q526.89555078125 101.224814453125 529.7089208984376 106.25266601562501Q532.522291015625 111.280517578125 532.522291015625 117.49540625Q532.522291015625 123.31940625 529.7788466796875 128.3598134765625Q527.03540234375 133.400220703125 521.27955078125 136.46462792968748Q515.52369921875 139.52903515625 506.464958984375 139.52903515625H493.454142578125V168.0ZM517.1628164062499 168.0 502.183185546875 135.996666015625H517.3848828125L533.189328125 168.0ZM493.454142578125 129.312076171875H505.769255859375Q512.138443359375 129.312076171875 515.1544814453125 126.2010009765625Q518.17051953125 123.08992578125 518.17051953125 117.96518359375Q518.17051953125 112.919330078125 515.1975185546875 109.91584765625001Q512.224517578125 106.912365234375 505.72621875 106.912365234375H493.454142578125ZM552.5514824218749 168.0 579.139630859375 95.2H595.0405859374999L621.585697265625 168.0H606.721111328125L587.0076269531249 111.2408828125L567.25110546875 168.0ZM564.2748164062499 151.4746640625 567.9900742187499 140.5010390625H605.0425878906249L608.6968828124999 151.4746640625ZM643.63037109375 168.0V95.2H670.853107421875Q679.6249589843751 95.2 685.3682548828126 98.2124072265625Q691.11155078125 101.224814453125 693.9249208984374 106.25266601562501Q696.738291015625 111.280517578125 696.738291015625 117.49540625Q696.738291015625 123.31940625 693.9948466796875 128.3598134765625Q691.2514023437501 133.400220703125 685.4955507812501 136.46462792968748Q679.73969921875 139.52903515625 670.680958984375 139.52903515625H657.670142578125V168.0ZM681.37881640625 168.0 666.3991855468751 135.996666015625H681.6008828125L697.4053281250001 168.0ZM657.670142578125 129.312076171875H669.985255859375Q676.3544433593751 129.312076171875 679.3704814453126 126.2010009765625Q682.3865195312501 123.08992578125 682.3865195312501 117.96518359375Q682.3865195312501 112.919330078125 679.4135185546876 109.91584765625001Q676.4405175781251 106.912365234375 669.94221875 106.912365234375H657.670142578125Z"/><path fill="#A9B2AE" d="M304.96761181640625 216.88 311.63257470703127 198.68H315.1193359375L321.76905810546873 216.88H318.4652045898438L313.3575756835938 202.313779296875L308.2347060546875 216.88ZM307.9387783203125 212.587333984375 308.7779638671875 210.130740234375H317.74083544921876L318.56926171875 212.587333984375ZM346.733482421875 217.192Q344.1639638671875 217.192 342.2345842285156 216.02513891601564Q340.30520458984375 214.85827783203123 339.2392045898438 212.76303710937498Q338.17320458984375 210.66779638671875 338.17320458984375 207.8705556640625Q338.17320458984375 205.07779638671875 339.2683435058594 202.935037109375Q340.363482421875 200.79227783203123 342.39551953125 199.5801389160156Q344.42755664062497 198.368 347.22839013671876 198.368Q350.40398291015623 198.368 352.5063996582031 199.88541674804685Q354.60881640625 201.40283349609373 355.21309423828126 204.1041484375H351.7012407226562Q351.3157221679688 202.767408203125 350.1735280761719 202.00445483398437Q349.031333984375 201.24150146484374 347.217630859375 201.24150146484374Q345.37702001953124 201.24150146484374 344.0541684570312 202.04704760742186Q342.73131689453123 202.85259374999998 342.0436689453125 204.33906567382812Q341.3560209960938 205.82553759765625 341.3560209960938 207.88131494140623Q341.3560209960938 209.9478515625 342.04904858398436 211.42042529296873Q342.742076171875 212.89299902343748 344.01830737304687 213.65864697265624Q345.29453857421873 214.424294921875 347.0051494140625 214.424294921875Q349.551333984375 214.424294921875 350.85580590820314 213.00417504882813Q352.1602778320312 211.58405517578126 352.38979638671873 209.2808525390625H347.68651953125V206.9192958984375H355.5403349609375V216.88H352.6668334960938L352.4202778320313 214.37416748046874Q351.82407421875 215.27877832031248 351.0382502441406 215.91218554687498Q350.25242626953127 216.5455927734375 349.19988012695313 216.86879638671877Q348.147333984375 217.192 346.733482421875 217.192ZM373.4318896484375 216.88V198.68H385.19557568359374V201.205630859375H376.55194677734374V206.430666015625H384.4155756835938V208.887259765625H376.55194677734374V214.35436914062498H385.19557568359374V216.88ZM403.01988964843747 216.88V198.68H406.1399467773437L414.9018896484375 211.8242568359375V198.68H418.0219467773437V216.88H414.9018896484375L406.1399467773437 203.75726171875V216.88ZM444.3607973632812 217.192Q441.6657602539062 217.192 439.70724169921874 216.00900000000001Q437.74872314453125 214.826 436.69796386718747 212.707Q435.64720458984374 210.588 435.64720458984374 207.8015185546875Q435.64720458984374 205.00427783203125 436.69796386718747 202.87989819335937Q437.74872314453125 200.75551855468748 439.70724169921874 199.56175927734375Q441.6657602539062 198.368 444.3607973632812 198.368Q447.60990869140625 198.368 449.6728811035156 199.96297241210937Q451.73585351562497 201.55794482421874 452.27109423828125 204.46637109374998H448.83096289062496Q448.4795185546875 202.93776025390625 447.3507687988281 202.05601049804687Q446.2220190429687 201.1742607421875 444.3500380859375 201.1742607421875Q442.6152236328125 201.1742607421875 441.38427026367185 201.97442724609374Q440.15331689453126 202.77459375 439.49166894531254 204.2579267578125Q438.83002099609377 205.741259765625 438.83002099609377 207.8015185546875Q438.83002099609377 209.85101806640625 439.49166894531254 211.32897143554686Q440.15331689453126 212.8069248046875 441.38427026367185 213.60171166992188Q442.6152236328125 214.39649853515624 444.3500380859375 214.39649853515624Q446.2220190429687 214.39649853515624 447.34538916015623 213.56764697265623Q448.46875927734374 212.73879541015626 448.83096289062496 211.2792216796875H452.27109423828125Q451.74661279296873 214.04509228515624 449.6782607421875 215.6185461425781Q447.60990869140625 217.192 444.3607973632812 217.192ZM474.4777602539063 216.88V210.3298154296875L468.39913037109375 198.68H471.934298828125L476.4134462890625 207.93148046875H475.7204091796875L480.16279736328124 198.68H483.6612065429688L477.59781738281254 210.3298154296875V216.88Z"/></symbol><symbol id="mark" viewBox="0 0 256 256"><path fill="#E8B84A" d="M213.3,188.1 214.6,190.0 216.1,191.6 217.9,193.0 219.9,194.0 222.0,194.8 224.2,195.2 226.5,195.2 228.7,195.0 230.8,194.3 232.9,193.4 234.7,192.1 236.3,190.5 237.7,188.8 238.8,186.8 239.5,184.7 239.9,182.5 240.0,180.2 239.7,178.0 239.1,175.8 238.1,173.8 187.6,86.3 186.3,84.4 184.7,82.7 182.8,81.4 180.8,80.3 178.6,79.6 176.3,79.2 174.0,79.2 171.8,79.6 169.6,80.3 167.5,81.4 165.7,82.7 164.1,84.4 162.8,86.3 147.4,112.9 163.9,141.5 175.2,122.1Z"/><path fill="#D9774B" d="M94.4,98.5 146.2,188.1 147.4,190.0 149.0,191.6 150.7,193.0 152.7,194.0 154.8,194.8 157.0,195.2 159.3,195.2 161.5,195.0 163.7,194.3 165.7,193.4 167.5,192.1 169.2,190.5 170.5,188.8 171.6,186.8 172.4,184.7 172.8,182.5 172.8,180.2 172.5,178.0 171.9,175.8 170.9,173.8 106.8,62.7 105.5,60.8 103.9,59.2 102.1,57.8 100.0,56.7 97.8,56.0 95.6,55.6 93.3,55.6 91.0,56.0 88.8,56.7 86.8,57.8 84.9,59.2 83.3,60.8 82.0,62.7 17.9,173.8 16.9,175.8 16.3,178.0 16.0,180.2 16.1,182.5 16.5,184.7 17.2,186.8 18.3,188.8 19.7,190.5 21.3,192.1 23.1,193.4 25.2,194.3 27.3,195.0 29.5,195.2 31.8,195.2 34.0,194.8 36.1,194.0 38.1,193.0 39.9,191.6 41.4,190.0 42.7,188.1Z"/></symbol></svg>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Adrar Agency, retour en haut"><svg viewBox="0 0 713 256" role="img" aria-label="Adrar Agency"><use href="#logo"/></svg></a>
+    <nav aria-label="Navigation principale">
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#methode">Méthode</a></li>
+        <li><a href="#offres">Offres</a></li>
+        <li><a href="#agence">L'agence</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-primary" href="#contact">Démarrer un projet</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div>
+      <p class="eyebrow">Agence marketing · <span class="tif">ⴰⴷⵔⴰⵔ</span></p>
+      <h1><span class="sr-only">Votre marque mérite le sommet.</span><span aria-hidden="true"><span class="ln"><span>Votre marque</span></span><span class="ln"><span>mérite</span></span><span class="ln"><span class="rot"><em class="on">le sommet.</em><em>d'être vue.</em><em>de briller.</em><em>l'altitude.</em></span></span></span></h1>
+      <p class="lead">Adrar construit les marques depuis le sol et les emmène au sommet : stratégie, contenus, publicité et identité visuelle, avec des résultats que l'on peut mesurer.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#contact">Démarrer un projet<span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="#services">Voir nos services</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true"><div class="slab"></div><div class="relief"></div><div class="signal"></div><div class="snow"></div></div>
+  </div>
+  <div class="mq-wrap" aria-hidden="true"><div class="marquee"><div class="track"><span>Stratégie</span><i></i><span>Réseaux sociaux</span><i></i><span>Publicité digitale</span><i></i><span>Identité visuelle</span><i></i><span>Sites restos &amp; cafés</span><i></i><span>Google Maps</span><i></i><span>Contenus</span><i></i><span>Stratégie</span><i></i><span>Réseaux sociaux</span><i></i><span>Publicité digitale</span><i></i><span>Identité visuelle</span><i></i><span>Sites restos &amp; cafés</span><i></i><span>Google Maps</span><i></i><span>Contenus</span><i></i></div></div></div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <div class="reveal"><p class="eyebrow"><span class="num">01 / Services</span></p><h2>Ce que nous faisons</h2></div>
+        <p class="reveal" style="--d:120ms">Quatre expertises, un seul cap : faire grandir votre marque, étape par étape.</p>
+      </div>
+      <div class="cards">
+        <article style="--d:0ms" class="card reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+          <h3>Stratégie de marque</h3>
+          <p>Positionnement, cibles et messages : on trace le chemin avant de partir.</p>
+        </article>
+        <article style="--d:120ms" class="card reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div>
+          <h3>Réseaux sociaux et contenus</h3>
+          <p>Calendriers éditoriaux, posts, Reels et animation de communauté qui donnent envie de vous suivre.</p>
+        </article>
+        <article style="--d:240ms" class="card reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></div>
+          <h3>Publicité digitale</h3>
+          <p>Campagnes Meta, Google et TikTok pilotées par les chiffres et ajustées en continu.</p>
+        </article>
+        <article style="--d:360ms" class="card reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-5L16 4.5a2.1 2.1 0 013 3L8.5 18z"/><path d="M14 6.5l3 3"/></svg></div>
+          <h3>Identité visuelle et sites web</h3>
+          <p>Logos, chartes graphiques et sites web, avec des offres à prix fixes pour les restaurants et les cafés.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="methode" class="method">
+    <div class="wrap">
+      <div class="head">
+        <div class="reveal"><p class="eyebrow"><span class="num">02 / Méthode</span></p><h2>L'ascension, en quatre étapes</h2></div>
+        <p class="reveal" style="--d:120ms">Chaque projet suit le même chemin, pour que vous sachiez toujours où l'on en est et où l'on va.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal" style="--d:0ms"><div class="n">01</div><h3>Le camp de base</h3><p>Audit de votre marque, de vos concurrents et de vos chiffres. On part de la réalité.</p></li>
+        <li class="step reveal" style="--d:160ms"><div class="n">02</div><h3>Le tracé</h3><p>Une stratégie claire : objectifs, cibles, canaux et calendrier.</p></li>
+        <li class="step reveal" style="--d:320ms"><div class="n">03</div><h3>L'ascension</h3><p>Création des contenus et des campagnes, lancement et suivi au quotidien.</p></li>
+        <li class="step reveal" style="--d:480ms"><svg class="flag" viewBox="0 0 256 256" aria-hidden="true"><use href="#mark"/></svg><div class="n">04</div><h3>Le sommet</h3><p>Mesure des résultats, bilan mensuel et ajustements pour viser plus haut.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="offres" class="light">
+    <div class="wrap">
+      <div class="head">
+        <div class="reveal"><p class="eyebrow"><span class="num">03 / Offres sites web</span></p><h2>Des sites qui <em>ouvrent l'appétit.</em></h2></div>
+        <p class="reveal" style="--d:120ms">Pour les restaurants, cafés, snacks et pâtisseries. Des prix fixes en dirhams, un site qui s'affiche parfaitement sur mobile, et vos clients qui vous trouvent plus vite.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal" style="--d:0ms">
+          <h3>Starter</h3>
+          <p class="tag">L'essentiel sur une seule page</p>
+          <div class="price"><b>1 900</b><span>DH</span></div>
+          <p class="price-note">Paiement unique</p>
+          <ul class="feat">
+            <li>Site d'une page : menu, horaires, adresse</li>
+            <li>Boutons WhatsApp et appel direct</li>
+            <li>Carte Google Maps intégrée</li>
+            <li>Liens Instagram, TikTok et Facebook</li>
+            <li>Parfait sur mobile</li>
+            <li>En ligne en 5 jours ouvrés</li>
+          </ul>
+          <a class="btn btn-dark" href="#contact" data-wa="le pack Starter (1 900 DH)">Choisir Starter</a>
+        </article>
+
+        <article class="plan featured reveal" style="--d:120ms">
+          <span class="badge">Le plus choisi</span>
+          <h3>Pro</h3>
+          <p class="tag">Le site complet de votre restaurant</p>
+          <div class="price"><b>3 900</b><span>DH</span></div>
+          <p class="price-note">Paiement unique</p>
+          <ul class="feat">
+            <li>5 pages : accueil, menu, galerie, à propos, contact</li>
+            <li>Réservation par WhatsApp ou formulaire</li>
+            <li>2 langues au choix (FR, AR ou EN)</li>
+            <li>Référencement local sur Google</li>
+            <li>Menu QR code offert</li>
+            <li>En ligne en 10 jours ouvrés</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact" data-wa="le pack Pro (3 900 DH)">Choisir Pro<span class="arr" aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="plan reveal" style="--d:240ms">
+          <h3>Premium</h3>
+          <p class="tag">Une image haut de gamme</p>
+          <div class="price"><b>7 500</b><span>DH</span></div>
+          <p class="price-note">À partir de, paiement unique</p>
+          <ul class="feat">
+            <li>Tout le pack Pro</li>
+            <li>3 langues : français, arabe, anglais</li>
+            <li>Design sur mesure et animations</li>
+            <li>Commande en ligne via WhatsApp</li>
+            <li>1 mois de modifications offertes</li>
+            <li>En ligne en 3 semaines environ</li>
+          </ul>
+          <a class="btn btn-dark" href="#contact" data-wa="le pack Premium (à partir de 7 500 DH)">Choisir Premium</a>
+        </article>
+      </div>
+
+      <div class="launch reveal">
+        <div>
+          <p class="eyebrow">Pack Lancement Resto</p>
+          <h3>Tout pour démarrer, en un seul prix</h3>
+          <p>Site Pro, nom de domaine .com, hébergement 1 an et création de votre fiche Google Maps.</p>
+        </div>
+        <div class="total"><s>au lieu de 5 250 DH</s><b>4 500</b> <span class="cur">DH</span><small>puis 1 500 DH / an</small></div>
+        <a class="btn btn-primary" href="#contact" data-wa="le Pack Lancement Resto (4 500 DH)">Je lance mon resto<span class="arr" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="extras">
+        <div class="box reveal" style="--d:0ms">
+          <h3>Options à la carte</h3>
+          <p>À ajouter à n'importe quel pack.</p>
+          <ul class="rows">
+            <li><span>Nom de domaine .com</span><span>250 DH / an</span></li>
+            <li><span>Nom de domaine .ma</span><span>500 DH / an</span></li>
+            <li><span>Hébergement rapide + HTTPS</span><span>600 DH / an</span></li>
+            <li><span>Langue supplémentaire</span><span>800 DH</span></li>
+            <li><span>Menu QR code à imprimer</span><span>300 DH</span></li>
+          </ul>
+        </div>
+        <div class="box reveal" style="--d:120ms">
+          <h3>Maintenance annuelle</h3>
+          <p>Votre site reste à jour, sans y penser.</p>
+          <ul class="rows">
+            <li><span>Essentielle<small>Sauvegardes, 4 mises à jour du menu par an, petites corrections</small></span><span>1 200 DH / an</span></li>
+            <li><span>Plus<small>Mises à jour quand vous voulez, menus Ramadan et événements, réponse prioritaire sur WhatsApp</small></span><span>2 500 DH / an</span></li>
+          </ul>
+        </div>
+        <div class="box maps reveal" style="--d:240ms">
+          <div class="pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <h3>Pas encore sur Google Maps&nbsp;?</h3>
+          <p>On crée votre fiche, à votre nom. Elle vous appartient.</p>
+          <ul class="rows">
+            <li><span>Création + aide à la vérification</span><span>500 DH</span></li>
+            <li><span>Optimisation<small>Photos, menu, horaires, catégories</small></span><span>+ 400 DH</span></li>
+            <li><span>Suivi mensuel<small>Réponses aux avis, publications</small></span><span>300 DH / mois</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">Prix en dirhams. Devis gratuit et adapté à votre projet. La vérification de la fiche Google Maps est faite par Google et peut prendre quelques jours.</p>
+    </div>
+  </section>
+
+  <section id="agence">
+    <div class="wrap about">
+      <div>
+        <p class="big-tif reveal-letters"><span class="sr-only" lang="zgh">ⴰⴷⵔⴰⵔ</span><span aria-hidden="true"><span class="ch">ⴰ</span><span class="ch">ⴷ</span><span class="ch">ⵔ</span><span class="ch">ⴰ</span><span class="ch">ⵔ</span></span></p>
+        <p class="cap">adrar · « montagne » en tamazight</p>
+      </div>
+      <div>
+        <p class="eyebrow reveal"><span class="num">04 / L'agence</span></p>
+        <p class="txt reveal" style="--d:100ms">Nous avons choisi ce nom parce que construire une marque ressemble à une ascension : il faut une bonne préparation, un chemin clair et quelqu'un qui connaît la route. C'est ce que nous sommes pour nos clients.</p>
+        <ul class="values">
+          <li class="reveal" style="--d:0ms"><strong>Ancrés</strong><span>Des promesses que l'on peut mesurer.</span></li>
+          <li class="reveal" style="--d:110ms"><strong>Ambitieux</strong><span>On vise haut pour chaque client.</span></li>
+          <li class="reveal" style="--d:220ms"><strong>Chaleureux</strong><span>Enracinés dans la culture amazighe et nord-africaine.</span></li>
+          <li class="reveal" style="--d:330ms"><strong>Directs</strong><span>Des phrases courtes et des mots simples.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="method">
+    <div class="wrap faq">
+      <div class="reveal">
+        <p class="eyebrow"><span class="num">05 / FAQ</span></p>
+        <h2>Vos questions, nos réponses</h2>
+        <p class="lead">Une autre question ? Écrivez-nous sur WhatsApp, on répond vite.</p>
+      </div>
+      <div class="qa reveal" style="--d:120ms">
+        <details>
+          <summary>En combien de temps mon site est-il en ligne&nbsp;?</summary>
+          <p>5 jours ouvrés pour le Starter, 10 pour le Pro et environ 3 semaines pour le Premium. Le délai commence quand nous avons reçu votre menu, vos photos et vos textes.</p>
+        </details>
+        <details>
+          <summary>Le nom de domaine et la fiche Google m'appartiennent-ils&nbsp;?</summary>
+          <p>Oui. Le domaine est enregistré à votre nom et la fiche Google Maps est créée avec votre compte. Si un jour vous changez de prestataire, vous gardez tout.</p>
+        </details>
+        <details>
+          <summary>Comment se passe le paiement&nbsp;?</summary>
+          <p>50 % à la commande, 50 % à la mise en ligne. Le domaine, l'hébergement et la maintenance se renouvellent une fois par an.</p>
+        </details>
+        <details>
+          <summary>Et si je ne prends pas la maintenance&nbsp;?</summary>
+          <p>Votre site reste en ligne tant que le domaine et l'hébergement sont renouvelés. Vous pouvez aussi demander des modifications à l'unité, sur devis.</p>
+        </details>
+        <details>
+          <summary>Vous gérez aussi les réseaux sociaux et la publicité&nbsp;?</summary>
+          <p>Oui. Contenus, Reels, gestion de vos comptes et campagnes Meta, Google ou TikTok. Parlez-nous de vos objectifs et on vous propose une formule.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="contact">
+    <div class="cta reveal">
+      <div>
+        <h2>Prêt pour l'ascension&nbsp;?</h2>
+        <p>Parlez-nous de votre marque et de vos objectifs. On revient vers vous avec une première piste.</p>
+      </div>
+      <div class="btn-row">
+        <!-- À MODIFIER : remplacez votre-email@exemple.com par votre adresse e-mail -->
+        <a class="btn btn-night" href="mailto:votre-email@exemple.com">Écrire un e-mail<span class="arr" aria-hidden="true">→</span></a>
+        <!-- À MODIFIER : remplacez 212600000000 par votre numéro WhatsApp, indicatif pays inclus, sans + ni espaces -->
+        <a class="btn btn-outline-night" href="https://wa.me/212600000000">Discuter sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="ridge end" aria-hidden="true"></div>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#top" aria-label="Adrar Agency, retour en haut"><svg viewBox="0 0 713 256" role="img" aria-label="Adrar Agency"><use href="#logo"/></svg></a>
+      <p>Reach higher. © <span id="y">2026</span> Adrar Agency.</p>
+    </div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#offres">Offres</a></li>
+      <li><a href="#agence">L'agence</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <!-- À MODIFIER : remplacez VOTRE-COMPTE par votre nom d'utilisateur Instagram -->
+      <li><a href="https://www.instagram.com/VOTRE-COMPTE/">Instagram</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  const b=document.querySelector('.menu-btn'), m=document.getElementById('menu');
+  b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Fermer':'Menu';});
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='Menu';}));
+  document.getElementById('y').textContent=new Date().getFullYear();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal,.reveal-letters').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+  // header shrink + progress bar
+  const hd=document.querySelector('header'), pr=document.querySelector('.progress');
+  const onScroll=()=>{const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;hd.classList.toggle('scrolled',y>40);pr.style.transform='scaleX('+(h>0?y/h:0)+')';};
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  // rotating words in the headline
+  const ws=[...document.querySelectorAll('.rot em')]; let wi=0;
+  if(!reduce&&ws.length>1) setInterval(()=>{
+    const c=ws[wi]; wi=(wi+1)%ws.length; const n=ws[wi];
+    c.classList.remove('on'); c.classList.add('out'); n.classList.add('on');
+    setTimeout(()=>{c.style.transition='none';c.classList.remove('out');void c.offsetHeight;c.style.transition='';},800);
+  },2600);
+  // gentle parallax on the hero blocks
+  const art=document.querySelector('.art');
+  if(art&&!reduce&&matchMedia('(pointer:fine)').matches){
+    addEventListener('mousemove',e=>{art.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));art.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3));},{passive:true});
+  }
+
+  // boutons des offres : ouvrent WhatsApp avec un message prêt (numéro repris du bouton Contact)
+  const wa=document.querySelector('#contact a[href*="wa.me/"]');
+  if(wa){const base=wa.getAttribute('href').split('?')[0];
+    document.querySelectorAll('[data-wa]').forEach(a=>{a.href=base+'?text='+encodeURIComponent('Bonjour Adrar, je suis intéressé(e) par '+a.dataset.wa+' pour mon établissement.');a.target='_blank';a.rel='noopener';});}
+
+</script>
+</body>
+</html>
