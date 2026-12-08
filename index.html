@@ -56,6 +56,42 @@ nav.top .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrin
 @media (max-width: 360px) {
   nav.top .brand > div { display: none; }
 }
+
+/* ===== App tour video =====
+   Click-to-play: nothing loads from YouTube until the visitor presses play. */
+.video-wrap { max-width: 960px; margin: 0 auto; }
+.video-embed {
+  position: relative; aspect-ratio: 16 / 9; width: 100%;
+  border-radius: 20px; overflow: hidden;
+  background: #0C2A35; border: 1px solid rgba(232, 184, 74, .45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.video-embed iframe,
+.video-embed .yt-facade { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-facade {
+  display: block; padding: 0; cursor: pointer; color: inherit; font: inherit;
+  background: #0C2A35 url("img/tour-poster.jpg") center / cover no-repeat;
+}
+.yt-facade .play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 88px; height: 88px; border-radius: 50%;
+  background: #E8B84A; box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  display: grid; place-items: center; transition: transform .2s ease;
+}
+.yt-facade .play svg { width: 34px; height: 34px; margin-left: 5px; fill: #061A22; }
+.yt-facade:hover .play, .yt-facade:focus-visible .play { transform: translate(-50%, -50%) scale(1.08); }
+.yt-facade:focus-visible { outline: 3px solid #E8B84A; outline-offset: -3px; }
+.yt-facade .len {
+  position: absolute; right: 16px; bottom: 14px; padding: 4px 10px; border-radius: 6px;
+  background: rgba(6, 26, 34, .85); color: #F8F6EF; font-size: .85rem; font-weight: 600;
+}
+.video-note { margin-top: 12px; text-align: center; font-size: .85rem; opacity: .7; }
+.video-note a { color: inherit; }
+@media (max-width: 640px) {
+  .video-embed { border-radius: 14px; }
+  .yt-facade .play { width: 68px; height: 68px; }
+  .yt-facade .play svg { width: 26px; height: 26px; }
+}
 </style>
 <script>
   // Applique la langue enregistrée avant l'affichage (évite un éclair d'anglais).
@@ -91,6 +127,7 @@ nav.top .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrin
       </div>
     </a>
     <div class="links">
+      <a href="#video" data-i18n="nav.video">Video tour</a>
       <a href="#tour" data-i18n="nav.app">The app</a>
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
@@ -120,7 +157,7 @@ nav.top .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrin
           </a>
           <span class="soon" data-i18n="hero.soon">Coming soon · Android 7.0+</span>
         </div>
-        <a class="btn-ghost" href="#tour" data-i18n="hero.see">See the app</a>
+        <a class="btn-ghost" href="#video" data-i18n="hero.watch">Watch the 3-min tour</a>
       </div>
       <div class="trust">
         <span data-i18n="trust.1">100% offline</span>
@@ -136,6 +173,30 @@ nav.top .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrin
     </div></div>
   </div>
 </header>
+
+<section class="block alt" id="video">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="video.eyebrow">Video tour</p>
+      <h2 data-i18n="video.title">See Plutus in 3 minutes.</h2>
+      <p data-i18n="video.sub">A full walkthrough: budgets, net worth, goals, reports, simulations and the roadmap to financial freedom.</p>
+    </div>
+    <div class="video-wrap reveal zoom" style="--d:.1s">
+      <div class="video-embed">
+        <button type="button" class="yt-facade" data-yt="czEh-wszA14"
+                aria-label="Play the video: Plutus Wealth Full App Tour" data-i18n-aria="video.play">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="len">3:13</span>
+        </button>
+        <noscript>
+          <a href="https://www.youtube.com/watch?v=czEh-wszA14" style="position:absolute;inset:0;display:grid;place-items:center;color:#F8F6EF">Watch on YouTube</a>
+        </noscript>
+      </div>
+      <p class="video-note"><span data-i18n="video.note">The video plays from YouTube once you press play.</span>
+        <a href="https://www.youtube.com/watch?v=czEh-wszA14" target="_blank" rel="noopener" data-i18n="video.open">Open on YouTube</a></p>
+    </div>
+  </div>
+</section>
 
 <section class="block" id="tour">
   <div class="wrap">
@@ -294,6 +355,22 @@ nav.top .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrin
     </div>
   </div>
 </footer>
+
+<script>
+  // Load the YouTube player only after the visitor presses play (no YouTube requests before that).
+  document.querySelectorAll(".yt-facade").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + btn.dataset.yt + "?autoplay=1&rel=0&modestbranding=1";
+      f.title = "Plutus Wealth: Full App Tour";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      btn.replaceWith(f);
+      f.focus();
+    });
+  });
+</script>
 
 </body>
 </html>
