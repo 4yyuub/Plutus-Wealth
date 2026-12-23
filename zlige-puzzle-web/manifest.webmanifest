@@ -1,0 +1,30 @@
+{
+  "name": "Zlige Puzzle",
+  "short_name": "Zlige",
+  "lang": "fr",
+  "description": "Pose les pièces de zellige à leur place, de porte en porte à travers le Maroc.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EFE6D8",
+  "theme_color": "#EFE6D8",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
