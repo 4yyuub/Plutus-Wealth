@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Moon Puzzles</title>
+<meta name="description" content="Moon Puzzles : près de 1100 puzzles à faire en ligne, de 12 à 1000 pièces, avec tes propres photos. En français et en anglais.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f1140">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><path id="logo"/></svg><span>Moon <small>Puzzles</small></span></a>
+  <nav>
+    <a href="#mes-puzzles" id="navMine"></a>
+    <button id="tok" class="tok"></button>
+    <div class="lang" role="group" aria-label="Langue / Language"><button id="lfr" lang="fr">FR</button><button id="len" lang="en">EN</button></div>
+  </nav>
+</header>
+<main id="view" tabindex="-1"></main>
+
+<dialog id="sheet" aria-labelledby="shTitle"></dialog>
+<dialog id="ask" aria-labelledby="askT"></dialog>
+<dialog id="bank" aria-labelledby="bankT"></dialog>
+<dialog id="ad" aria-labelledby="adT"></dialog>
+<nav id="tabs"><a href="#accueil" id="tabLib"></a><a href="#du-jour" id="tabDay"></a><a href="#mes-puzzles" id="tabMine"></a></nav>
+
+<section id="game" hidden>
+  <div class="gbar">
+    <button id="gBack" class="ic"></button>
+    <div class="gname"><b id="gTitle"></b><span id="gProg" aria-live="off"></span></div>
+    <button id="zOut" class="ic"></button><button id="zIn" class="ic"></button><button id="zFit" class="ic"></button>
+    <button id="gTok" class="tok"></button>
+    <button id="gMore" class="ic" aria-expanded="false" aria-controls="more"></button>
+    <div id="more" hidden><button id="gSound"></button><button id="gTable"></button></div>
+  </div>
+  <div class="meter"><i id="gMeter"></i></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="wait" role="status" hidden></div>
+    <figure id="peek" hidden><img alt=""></figure>
+  </div>
+  <div class="tools">
+    <button id="tPeek"></button><button id="tGhost"></button><button id="tEdges"></button><button id="tMix"></button><i class="sep"></i><button id="tHint" class="pay"></button><button id="tMagic" class="pay"></button>
+  </div>
+  <div id="win" hidden></div>
+</section>
+<div id="toast" role="status"></div>
+<script>window.MOON_SOLO = true; if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
+<script src="catalog.js"></script>
+<script src="fetes-data.js"></script>
+<script src="fetes.js"></script>
+<script src="engine.js"></script>
+<script src="i18n.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
